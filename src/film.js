@@ -24,7 +24,7 @@ if (/^[a-zA-Z0-9_-]{11}$/.test(id)) {
     note.hidden = true;
     const frame = document.createElement('iframe');
     frame.src = 'https://www.youtube-nocookie.com/embed/' + id + '?playsinline=1&rel=0';
-    frame.title = 'The Cave: CIM220 short film prototype';
+    frame.title = 'The Cave: 59-second film proof of concept';
     frame.loading = 'lazy';
     frame.allow = 'encrypted-media; picture-in-picture; fullscreen';
     frame.allowFullscreen = true;
