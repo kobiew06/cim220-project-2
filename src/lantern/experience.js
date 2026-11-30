@@ -4,7 +4,6 @@ import * as THREE from 'three';
 import { gsap } from 'gsap';
 import { loadLantern, disposeLantern, updateLanternFire } from './lantern.js';
 import { createPageShadows } from './page-shadows.js';
-import { createWallShadows } from './wall-shadows.js';
 import { createGalleryReveal } from './gallery-reveal.js';
 import { edgeVelocity } from './edge-scroll.js';
 import { nudgeLanternScroll } from '../page/scrolling.js';
@@ -46,7 +45,6 @@ export function startLanternExperience() {
   pageLight.style.setProperty('--page-darkness', pageDarkness);
   document.body.append(pageLight);
   const pageShadows = createPageShadows();
-  const wallShadows = createWallShadows();
   const galleryReveal = createGalleryReveal();
   const imageReveals = createImageReveals(stage.scene);
 
@@ -201,7 +199,6 @@ export function startLanternExperience() {
       nextShadowPaint = now + (mobileLayout.matches ? 64 : 30);
       pageShadows.update(lightX, y + size * .15, effectiveRadius, scroll, height);
     }
-    wallShadows.update(x, y, effectiveRadius, Boolean(lanternModel) && !entrance);
     galleryReveal.update(x, y + size * .15, effectiveRadius, Boolean(lanternModel));
     imageReveals.update(x, y + size * 0.15, gsap.ticker.time, width, renderHeight, origin);
     stage.render();
@@ -250,7 +247,6 @@ export function startLanternExperience() {
     if (!height || !mobileLayout.matches || width !== measuredWidth) height = window.innerHeight;
     width = measuredWidth;
     pageShadows.measure();
-    wallShadows.measure();
     galleryReveal.measure();
     const mediaRect = filmPlayer?.getBoundingClientRect();
     filmBounds = mediaRect?.width > 1 && mediaRect.height > 1
@@ -368,7 +364,6 @@ export function startLanternExperience() {
     disposeLantern(stage.lantern);
     pageLight.remove();
     pageShadows.dispose();
-    wallShadows.dispose();
     galleryReveal.dispose();
     setGalleryLantern(null);
     imageReveals.dispose();

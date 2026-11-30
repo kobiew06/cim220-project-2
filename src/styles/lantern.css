@@ -106,31 +106,6 @@
   font-size: 13px;
 }
 
-/* The shadows are drawn in the wall, not over photos or clickable controls. */
-.shadow-wall { position: relative; isolation: isolate; }
-.wall-shadow {
-  position: absolute; z-index: -1; pointer-events: none; color: #090807;
-  right: max(20px, calc((100% - var(--content-width)) / 2));
-  top: clamp(5rem, 17vw, 10rem);
-  width: clamp(125px, 25vw, 290px); height: auto;
-  opacity: var(--shadow-strength, 0);
-  mask-image: radial-gradient(circle var(--shadow-radius, 145px) at var(--shadow-x, -400px) var(--shadow-y, -400px), black 20%, transparent 100%);
-}
-.wall-shadow.is-low { top: auto; bottom: 18px; }
-.wall-shadow.is-left { right: auto; left: max(10px, calc((100% - var(--content-width)) / 2 - 68px)); }
-.wall-shadow .shadow-cast { filter: blur(2px); }
+.shadow-wall { position: relative; isolation: isolate; overflow: clip; }
 .lantern-shadow-text { text-shadow: 0 1px 3px #13100c, var(--lantern-cast-shadow, 0 0 0 transparent); }
 .lantern-drag-hint { width: fit-content; max-width: min(250px, calc(100vw - 58px)); white-space: normal; text-align: center; }
-
-/* Soft projected shadows: no hard silhouettes, badges or backing shapes. */
-.wall-shadow {
-  width: clamp(195px, 38vw, 540px);
-  top: auto;
-  bottom: 0;
-  right: max(-22px, calc((100% - var(--content-width)) / 2 - 90px));
-  transform-origin: center;
-}
-.wall-shadow--watchers { transform: skewX(-9deg) scaleY(1.14); }
-.wall-shadow--turning { bottom: -4px; transform: rotate(-7deg) scaleY(1.04); }
-.wall-shadow--branches { right: max(-18px, calc((100% - var(--content-width)) / 2 - 35px)); transform: rotate(8deg) scaleY(.93); }
-.shadow-wall { overflow: clip; }

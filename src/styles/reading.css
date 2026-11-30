@@ -190,7 +190,6 @@ h2 { white-space: normal; }
 /* The film reads like a screen in the cave. Its picture and controls are
    always in front of the page's lantern, drag handle and ambient light. */
 #film { isolation: auto; }
-#film > .wall-shadow { z-index: 1; }
 #film .film-note, #film .film-link, #film .film-credits { position: relative; z-index: 2; }
 #film .film-player { position: relative; z-index: 7; }
 
