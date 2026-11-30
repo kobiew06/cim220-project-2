@@ -200,7 +200,7 @@ export function startLanternExperience() {
       pageShadows.update(lightX, y + size * .15, effectiveRadius, scroll, height);
     }
     galleryReveal.update(x, y + size * .15, effectiveRadius, Boolean(lanternModel));
-    imageReveals.update(x, y + size * 0.15, gsap.ticker.time, width, renderHeight, origin);
+    imageReveals.update(x, y + size * 0.15, gsap.ticker.time, width, renderHeight, origin, !document.documentElement.classList.contains('brighter-view'));
     stage.render();
   };
 

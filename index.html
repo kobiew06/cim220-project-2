@@ -16,14 +16,26 @@
     }
     html.is-loading { overflow: hidden; }
     html.is-loading::before { opacity: 1; pointer-events: auto; }
-    html.is-loading body { visibility: hidden; }
+    html.is-loading body > :not(.site-header) { visibility: hidden; }
+    html.is-loading .site-header { z-index: 101; mix-blend-mode: normal; }
   </style>
   <script>
-    document.documentElement.classList.add('is-loading');
-    history.scrollRestoration = 'manual';
-    if (performance.getEntriesByType('navigation')[0]?.type === 'reload') {
-      if (location.hash) history.replaceState(history.state, '', location.pathname + location.search);
-    }
+    (() => {
+      const page = document.documentElement;
+      const readMode = (key, fallback) => {
+        try {
+          const value = localStorage.getItem('cim220-' + key);
+          return value === null ? fallback : value === 'true';
+        } catch { return fallback; }
+      };
+      page.classList.toggle('brighter-view', readMode('brighter', false));
+      const override = new URLSearchParams(location.search).get('lite');
+      const lite = override === '1' || (override !== '0' && readMode('lite', matchMedia('(prefers-reduced-motion: reduce)').matches));
+      page.classList.toggle('lite-mode', lite);
+      if (!lite) page.classList.add('is-loading');
+      // A failed or stalled module must not permanently obscure the page.
+      window.setTimeout(() => page.classList.remove('is-loading'), 8000);
+    })();
   </script>
 
   <title>The Allegory of the Cave: A Modern Interpretation | CIM220 Project 2</title>
@@ -48,6 +60,15 @@
         <span class="site-mark" aria-hidden="true"></span>
       </a>
       <a class="presentation-header-link" href="%BASE_URL%present/?edition=23b" aria-label="Present the CIM220 slide deck">Present</a>
+      <details class="site-accessibility">
+        <summary>Accessibility</summary>
+        <div class="site-accessibility-panel">
+          <label><input type="checkbox" data-cave-mode="brighter" aria-describedby="brighter-mode-help"><span>Brighter View</span></label>
+          <p id="brighter-mode-help">Read and view the artwork without needing the lantern.</p>
+          <label><input type="checkbox" data-cave-mode="lite" aria-describedby="lite-mode-help"><span>Lite Mode</span></label>
+          <p id="lite-mode-help">Skip 3D and animated effects. Changing this reloads the page.</p>
+        </div>
+      </details>
     </div>
     <button class="nav-toggle" type="button" aria-label="Open navigation" aria-controls="main-navigation" aria-expanded="false">
       <span aria-hidden="true"></span>
@@ -91,7 +112,7 @@
       <figure class="reference-image hero-image">
         <img src="%BASE_URL%media/cave-shadows.webp" data-reveal-src="%BASE_URL%media/modern-day-cave.webp" alt="A seated figure faces firelit shadows. Moving the lantern reveals the same figure facing a TV in a modern living room." fetchpriority="high">
         <figcaption>
-          <span>Move the lantern over the cave wall to reveal the modern room. <a href="#reveal-pair">See both frames</a>.</span>
+          <span><span class="lantern-reveal-instruction">Move the lantern over the cave wall to reveal the modern room. </span><a href="#reveal-pair">See the cave and modern room side by side</a>.</span>
           <span>Concept: Kobie Wildermoth and Brodey Bright. Images: generated with ChatGPT.</span>
         </figcaption>
       </figure>
@@ -181,7 +202,8 @@
         <div class="gallery-wall-guide">
           <div>
             <p class="eyebrow">The cave wall · 01–07</p>
-            <p id="gallery-passage-help">Open a work to pause and read. Use the arrows to move between frames.</p>
+            <p id="gallery-passage-help" class="gallery-motion-help">Open a work to pause and read. Use the arrows to move between frames.</p>
+            <p id="gallery-static-help" class="gallery-static-help">View all the artwork below. Open any work for a closer look.</p>
             <p data-beam-help hidden>Hold the lantern in the middle to pause. Move it towards either side to speed up in that direction.</p>
           </div>
           <button class="gallery-opener gallery-show-all" type="button" data-gallery-show-all aria-pressed="false" hidden>Show all artwork</button>

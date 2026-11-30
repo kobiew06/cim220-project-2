@@ -128,13 +128,13 @@ export function createImageReveals(scene) {
 
   return {
     measure() { entries.forEach(measureEntry); },
-    update(lightX, lightY, time, width, height, origin = window.scrollY) {
+    update(lightX, lightY, time, width, height, origin = window.scrollY, enabled = true) {
       for (const entry of entries) {
         if (!entry.mesh || !entry.rect) continue;
         const rect = entry.rect;
         const documentTop = rect.top;
         const top = documentTop - origin;
-        entry.mesh.visible = top + rect.height >= 0 && top <= height;
+        entry.mesh.visible = enabled && top + rect.height >= 0 && top <= height;
         if (!entry.mesh.visible) continue;
         entry.shadow.style.boxShadow = entry.image.style.getPropertyValue('--lantern-cast-shadow');
         entry.mesh.position.set(rect.left + rect.width / 2 - width / 2, height / 2 - top - rect.height / 2, -300);

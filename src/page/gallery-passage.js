@@ -10,7 +10,8 @@ let setLantern = () => {};
 export const getGalleryOffset = (figure) => offsets.get(figure) ?? 0;
 export function setGalleryLantern(position) { setLantern(position); }
 
-if (nav && frames.length > 1) {
+export function initializeGalleryPassage() {
+  if (!nav || frames.length < 2) return;
   const previous = nav.querySelector('[data-wall-prev]');
   const next = nav.querySelector('[data-wall-next]');
   const toggle = nav.querySelector('[data-wall-toggle]');
