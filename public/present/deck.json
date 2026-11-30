@@ -1,0 +1,233 @@
+{
+  "slides": [
+    {
+      "title": "The Cave",
+      "src": "./slides/01.webp",
+      "alt": "CIM220 PROJECT 2 The Cave When a routine starts to feel like the only way to live. A 59-second film prototype and an interactive website Kobie Wildermoth · Brodey Bright Emily Ryan · Nikos Vasilellis 1 December 2026 AI-generated concept frame",
+      "links": []
+    },
+    {
+      "title": "From the allegory to a working prototype",
+      "src": "./slides/02.webp",
+      "alt": "OVERVIEW From the allegory to a working prototype 01  See the idea Explain Plato’s cave, why we made it a workday, and what the film and website each do. 02  Follow the process Follow three stages: planning the concept, building the website, and producing the 59-second video. 03  Reflect on the work Explain who did what, the tools we used, what we owe our sources and what we’d do differently.",
+      "links": []
+    },
+    {
+      "title": "Plato’s cave, retold as a workday",
+      "src": "./slides/03.webp",
+      "alt": "THE BIG IDEA Plato’s cave, retold as a workday In Plato’s cave Prisoners know only the shadows projected on a wall. One leaves and learns that the shadows weren’t the whole world. In our film Firelight and animal shadows give way to an alarm, brushing teeth, breakfast, driving, work and dinner. An ordinary day becomes the cave. On our website Enter a 3D cave, then move a lantern to reveal a living room where the cave wall was. The gallery and psychology sections ask why we trust what feels familiar.",
+      "links": []
+    },
+    {
+      "title": "What are the shadows today?",
+      "src": "./slides/04.webp",
+      "alt": "DESIGN RATIONALE What are the shadows today? Ordinary objects The alarm, toothbrush, cereal bowl, car and keyboard turn a familiar day into a sequence of shadows. One view, two worlds The cave wall becomes a TV-lit living room, but the seated figure stays put. Only the setting changes. The viewer’s role The film decides when you see the connection. On the site, you have to move the light to find it.",
+      "links": []
+    },
+    {
+      "title": "When a routine turns into a rut",
+      "src": "./slides/05.webp",
+      "alt": "PSYCHOLOGY BEHIND THE PROJECT When a routine turns into a rut The experiment Regular cinema popcorn eaters ate about as much stale popcorn as fresh popcorn in the cinema. What changed Outside the familiar cinema setting, the habit pattern did not hold. The setting was part of the cue. Our adaptation The alarm, car and keyboard are familiar cues. The film makes them strange; the lantern gives you time to notice them. Source: Neal, Wood, Wu & Kurlander (2011)",
+      "links": [
+        {
+          "label": "Source: Neal, Wood, Wu & Kurlander (2011)",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/21859902/"
+        }
+      ]
+    },
+    {
+      "title": "Watch the film. Then move the light.",
+      "src": "./slides/06.webp",
+      "alt": "LIVE DEMO Watch the film. Then move the light. 01  Play the 59-second film THE WEBSITE REVEAL The film moves from firelight into the alarm and the rituals of the day. 02  Open the interactive cave Cave wall Living room The visitor controls the reveal: the cave wall becomes a living room, in the same framing. The same figure anchors both website images. Generated with ChatGPT.",
+      "links": [
+        {
+          "label": "01  Play the 59-second film",
+          "url": "https://youtu.be/qPTFpc_wwLA"
+        },
+        {
+          "label": "02  Open the interactive cave",
+          "url": "https://cim220-cave.speckledgoldfish1.chatgpt.site/"
+        }
+      ]
+    },
+    {
+      "title": "What we planned before production",
+      "src": "./slides/07.webp",
+      "alt": "PART 1 · PLANNING What we planned before production The project started as an adaptation of Plato, not a plan to make a literal cave film. 01 · CONCEPT 02 · DESIGN 03 · SCOPE Choose the question Plan both formats Choose what to build Nikos proposed the Cave. We asked when an ordinary routine starts to feel like the only option. The film draft paired two characters. Emily’s sketch mapped the site’s landing page, film, psychology and art. The working script ran about three minutes. We made a 59-second proof of concept and left the game unbuilt. The plan gave us a direction; the two prototypes made that direction testable.",
+      "links": []
+    },
+    {
+      "title": "Who built what",
+      "src": "./slides/08.webp",
+      "alt": "CONTRIBUTIONS TO THE OUTCOME Who built what Kobie Wildermoth Computer Science Built the site structure and turned the script into a short CapCut edit. Brodey Bright Computer Science Built the lantern and 3D entrance. Shared the documentation draft. Emily Ryan Graphic Design Sketched the site layout and selected the warm autumn colour references. Nikos Vasilellis Animation Proposed adapting Plato’s Allegory of the Cave.",
+      "links": []
+    },
+    {
+      "title": "When handoffs slipped, the film stalled",
+      "src": "./slides/09.webp",
+      "alt": "PART 1 · WHAT WENT WRONG IN THE TEAM When handoffs slipped, the film stalled What broke The website could move ahead, but the film was still waiting on a settled script and shot list. What it cost The requested production materials didn’t arrive in time. Editing time shrank and the workload piled up unevenly. How we responded Make a 59-second proof of concept with the material available. It showed the idea without claiming to be the full film.",
+      "links": []
+    },
+    {
+      "title": "How the lantern became the interface",
+      "src": "./slides/10.webp",
+      "alt": "PART 2 · WEBSITE How the lantern became the interface The site needed to do more than explain the allegory. It needed to let the visitor uncover an alternative view. 01 · FOUNDATION 02 · INTERACTION 03 · REFINEMENT Build the page first Turn a light into a tool Keep the site usable Kobie built the main sections and left an animation hook in the HTML so Brodey could add motion without redoing the page. Brodey built a moving lantern and 3D entrance. Dragging the lantern reveals the living room behind the cave image. We moved the lantern away from the video controls and let visitors scroll vertically past the gallery. The working site brings together the cave entrance, film, psychology and artwork.",
+      "links": []
+    },
+    {
+      "title": "The lantern changed how the site worked",
+      "src": "./slides/11.webp",
+      "alt": "PART 2 · WEBSITE PROTOTYPES The lantern changed how the site worked 01 NOVEMBER  ·  ORIGINAL WEBSITE 10 NOVEMBER  ·  FIRST LANTERN A static homepage introduced the allegory and project sections. The moving light began casting shadows over the page and headings. Later: a 3D entrance, a draggable reveal, plus film, psychology and gallery sections.",
+      "links": []
+    },
+    {
+      "title": "From the script to a 59-second cut",
+      "src": "./slides/12.webp",
+      "alt": "PART 3 · VIDEO From the script to a 59-second cut We kept the visual link between cave shadows and everyday routines, even when the planned transition did not render well. 01 · OPENING 02 · ROUTINE 03 · EDIT Establish the cave Bring the cave into our day Bring the layers together Firelight, narration and moving silhouettes set up the idea that shadows can look like the whole world. An alarm leads into brushing teeth, breakfast, driving, typing and dinner. Stock inserts make the routine recognisable. Kobie assembled selected Runway footage, stock inserts and animated shadow layers in CapCut, with ElevenLabs narration. The requested materials didn’t arrive in time for the planned film. This 59-second proof of concept tests its core idea.",
+      "links": []
+    },
+    {
+      "title": "Two shots used 3,000 credits",
+      "src": "./slides/13.webp",
+      "alt": "PART 3 · VIDEO PRODUCTION COST Two shots used 3,000 credits 1,000 credits 2,000 credits Opening transition Moving cave shadows The transition faded, and the phone showed an incoming call instead of an alarm. A separate shot to animate the shadows across the cave wall. The failed opening showed why precise timing belonged in the edit.",
+      "links": []
+    },
+    {
+      "title": "CapCut let us time the shadows",
+      "src": "./slides/14.webp",
+      "alt": "PART 3 · VIDEO EDITING CapCut let us time the shadows Build the day from separate shots Cut from the firelit cave into the alarm, brushing teeth, breakfast, driving and typing. Keep the shadows on their own layer Time the silhouettes, narration, crackle and ticking on separate tracks. We could change the timing without regenerating the shot. The actual CapCut timeline from the short edit.",
+      "links": []
+    },
+    {
+      "title": "From a deer to a dinner plate",
+      "src": "./slides/15.webp",
+      "alt": "PART 3 · EARLY VIDEO FOOTAGE From a deer to a dinner plate EARLY FOOTAGE  ·  ANIMAL SHADOW EARLY FOOTAGE  ·  EVERYDAY OBJECTS Firelight makes the first silhouette feel at home in the cave. A toothbrush, car and plate make the wall feel like our day.",
+      "links": []
+    },
+    {
+      "title": "Where the handoffs happened",
+      "src": "./slides/16.webp",
+      "alt": "DIGITAL TOOLS USED FOR COLLABORATION Where the handoffs happened Slack Emily shared the website sketch and palette in the group chat. We could refer back to both while building. Google Docs Brodey shared a documentation draft to gather the written parts in one place. GitHub Kobie left an animation hook in the page. Brodey built the first moving-light version in the same repo. CapCut The timeline kept Runway shots, stock clips, shadow overlays and ElevenLabs narration on separate tracks.",
+      "links": []
+    },
+    {
+      "title": "What we made, generated and borrowed",
+      "src": "./slides/17.webp",
+      "alt": "WEEK 10 · ETHICS AND RESPONSIBLE PRACTICE What we made, generated and borrowed AI disclosure Stock footage and licences Runway for selected shots, ChatGPT for the reveal images, and ElevenLabs for narration. The site credits seven stock clips. The brushing clip still needs a YouTube-cleared replacement or permission. People and sources An accessible demo Distinguish team roles from outside work: Plato’s allegory and the CC BY 4.0 cave model. The site opens without sign-in. Keep the local MP4 handy if streaming or the live demo fails. Week 10: The Ethics of AI Art Week 10: UNESCO Recommendation on AI Ethics",
+      "links": [
+        {
+          "label": "Week 10: The Ethics of AI Art",
+          "url": "https://mediaengagement.org/research/the-ethics-of-ai-art/"
+        },
+        {
+          "label": "Week 10: UNESCO Recommendation on AI Ethics",
+          "url": "https://www.unesco.org/en/artificial-intelligence/recommendation-ethics"
+        }
+      ]
+    },
+    {
+      "title": "What we’d change on the next cut",
+      "src": "./slides/18.webp",
+      "alt": "START / STOP / CONTINUE What we’d change on the next cut START STOP CONTINUE Agree on a minimum demo. Give each handoff an owner, a date and a definition of ready. Waiting for the whole plan before cutting, or asking one render to do three tightly timed effects. Share a rough cut or working website early enough for someone else to try it.",
+      "links": []
+    },
+    {
+      "title": "What we’d test with an audience",
+      "src": "./slides/19.webp",
+      "alt": "PROTOTYPE REVIEW What we’d test with an audience First viewing Play the film with no setup. Can someone explain why the alarm and everyday objects appear on the cave wall? First visit Hand someone the lantern on a phone. Can they reveal the living room and start the film without instructions? Before submission Check playback and captions, clear the brushing clip for YouTube, and keep the exported MP4 as a backup.",
+      "links": []
+    },
+    {
+      "title": "What we learned the hard way",
+      "src": "./slides/20.webp",
+      "alt": "FINAL REFLECTIONS · WHAT WE WOULD DO DIFFERENTLY What we learned the hard way A shared deadline wasn’t enough. We needed usable handoffs along the way. The team The workload became uneven when inputs arrived late. A handoff needs an owner, a date and something the next person can use. The film Without the requested materials, there wasn’t time for the planned film. The proof of concept gave us a way to test the central idea. The website The site could keep improving because it could be tested on its own. Give teammates something to try before everything is finished. Open the interactive cave",
+      "links": [
+        {
+          "label": "Open the interactive cave",
+          "url": "https://cim220-cave.speckledgoldfish1.chatgpt.site/"
+        }
+      ]
+    },
+    {
+      "title": "Project credits",
+      "src": "./slides/21.webp",
+      "alt": "APPENDIX · CREDITS AND REFERENCES Project credits Creative contributions, production tools and the original artwork used as reference. Kobie Wildermoth Film tools Website structure and CapCut film edit. Runway for selected shots; ElevenLabs v4 (Cornelius) for narration; CapCut for editing. Brodey Bright Website and slides Lantern, 3D entrance, animation and web assets. ChatGPT-generated reveal and concept images; external palette images are references. Emily Ryan Sea Cave 3 · b_nealie Website sketch and colour references. 3D model adapted and optimised for the web (CC BY 4.0). Nikos Vasilellis Gallery artwork credits Original concept adapting Plato’s cave. Each work is attributed and linked to its source on the site.",
+      "links": [
+        {
+          "label": "Sea Cave 3 · b_nealie",
+          "url": "https://sketchfab.com/3d-models/sea-cave-3-ce71dc2848984acfb11d8002a48a6043"
+        },
+        {
+          "label": "Gallery artwork credits",
+          "url": "https://cim220-cave.speckledgoldfish1.chatgpt.site/#artwork"
+        }
+      ]
+    },
+    {
+      "title": "Stock footage in the short film",
+      "src": "./slides/22.webp",
+      "alt": "APPENDIX · CREDITS AND REFERENCES Stock footage in the short film Sources are ordered by their first appearance in the CapCut timeline. Fireplace embers Driving Neil Hedley · Pexels Erik Mclean · Pexels 6:30 alarm Typing at work Marcus Valle · Pexels ArtHouse Studio · Pexels Brushing teeth Eating fettuccine Mixkit · restricted free licence Mixkit Pouring cereal Mixkit restricted licence terms Ketut Subiyanto · Pexels Attribution does not clear the brushing clip for YouTube.",
+      "links": [
+        {
+          "label": "Fireplace embers",
+          "url": "https://www.pexels.com/video/burning-woods-on-a-fireplace-for-heat-and-light-3558454/"
+        },
+        {
+          "label": "Driving",
+          "url": "https://www.pexels.com/video/a-man-is-driving-a-car-in-the-city-16653342/"
+        },
+        {
+          "label": "6:30 alarm",
+          "url": "https://www.pexels.com/video/the-sound-of-an-alarm-going-off-1551489/"
+        },
+        {
+          "label": "Typing at work",
+          "url": "https://www.pexels.com/video/person-typing-on-a-keyboard-8212370/"
+        },
+        {
+          "label": "Brushing teeth",
+          "url": "https://mixkit.co/free-stock-video/man-brushing-his-teeth-in-a-very-close-shot-36105/"
+        },
+        {
+          "label": "Eating fettuccine",
+          "url": "https://mixkit.co/free-stock-video/eating-fettuccine-2434/"
+        },
+        {
+          "label": "Pouring cereal",
+          "url": "https://www.pexels.com/video/pouring-cereals-in-a-bowl-4820889/"
+        },
+        {
+          "label": "Mixkit restricted licence terms",
+          "url": "https://mixkit.co/license/modal/videoRestricted/"
+        }
+      ]
+    },
+    {
+      "title": "References",
+      "src": "./slides/23.webp",
+      "alt": "APPENDIX · CREDITS AND REFERENCES References Sources for the allegory, habit research, visual direction and Week 10 ethics. Plato · Republic, Book VII René Magritte (1933) Allegory of the Cave, 514a–521b. The Human Condition. National Gallery of Art. Neal, Wood, Wu & Kurlander (2011) The Ethics of AI Art The Pull of the Past: When Do Habits Persist Despite Conflict With Motives? Center for Media Engagement · Week 10 reading. Wood, Tam & Guerrero Witt (2005) UNESCO (2021) · AI ethics recommendation Changing Circumstances, Disrupting Habits. Recommendation on the Ethics of Artificial Intelligence · Week 10 reading.",
+      "links": [
+        {
+          "label": "René Magritte (1933)",
+          "url": "https://www.nga.gov/artworks/70170-la-condition-humaine"
+        },
+        {
+          "label": "Neal, Wood, Wu & Kurlander (2011)",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/21859902/"
+        },
+        {
+          "label": "The Ethics of AI Art",
+          "url": "https://mediaengagement.org/research/the-ethics-of-ai-art/"
+        },
+        {
+          "label": "Wood, Tam & Guerrero Witt (2005)",
+          "url": "https://doi.org/10.1037/0022-3514.88.6.918"
+        },
+        {
+          "label": "UNESCO (2021) · AI ethics recommendation",
+          "url": "https://www.unesco.org/en/artificial-intelligence/recommendation-ethics"
+        }
+      ]
+    }
+  ]
+}

@@ -5,7 +5,7 @@ export function createLanternDrag({ onStart, onMove, onEnd }) {
   handle.className = 'lantern-drag-handle';
   handle.hidden = true;
   handle.title = 'Drag the lantern to explore';
-  handle.setAttribute('aria-label', 'Move lantern. Drag, or press Enter and use arrow keys. Press Enter or Escape to release.');
+  handle.setAttribute('aria-label', 'Move lantern. Drag, or press Enter and use arrow keys. Hold near a vertical edge to scroll. Press Enter or Escape to release.');
   handle.setAttribute('aria-pressed', 'false');
   handle.setAttribute('data-lenis-prevent-touch', '');
   document.body.append(handle);
@@ -15,7 +15,7 @@ export function createLanternDrag({ onStart, onMove, onEnd }) {
   let offset = { x: 0, y: 0 };
 
   const clamp = (point) => ({
-    x: Math.max(24, Math.min(document.documentElement.clientWidth - 24, point.x)),
+    x: Math.max(24, Math.min(window.innerWidth - 24, point.x)),
     y: Math.max(48, Math.min(window.innerHeight - 24, point.y)),
   });
   const begin = () => {
@@ -87,10 +87,13 @@ export function createLanternDrag({ onStart, onMove, onEnd }) {
       if (pointerId === null && !keyboard) centre = { x, y };
       const width = Math.max(64, size * 1.2);
       const height = Math.max(80, size * 1.9);
-      handle.hidden = !loaded;
-      handle.style.width = `${width}px`;
-      handle.style.height = `${height}px`;
-      handle.style.position = pageOffset === null ? 'fixed' : 'absolute';
+      if (handle.hidden === loaded) handle.hidden = !loaded;
+      const cssWidth = Math.round(width) + 'px';
+      const cssHeight = Math.round(height) + 'px';
+      const cssPosition = pageOffset === null ? 'fixed' : 'absolute';
+      if (handle.style.width !== cssWidth) handle.style.width = cssWidth;
+      if (handle.style.height !== cssHeight) handle.style.height = cssHeight;
+      if (handle.style.position !== cssPosition) handle.style.position = cssPosition;
       handle.style.transform = `translate3d(${x - width / 2}px, ${y + (pageOffset ?? 0) - height / 2}px, 0)`;
     },
     dispose() {

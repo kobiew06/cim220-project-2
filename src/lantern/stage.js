@@ -3,15 +3,17 @@ import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
 
 const lightIntensity = 3.5;
 
-export function createLanternStage(element) {
+export function createLanternStage(element, lean = false) {
   let renderer;
   try {
-    renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+    renderer = new THREE.WebGLRenderer({ antialias: !lean, alpha: true, powerPreference: lean ? "low-power" : "default" });
   } catch (error) {
     console.warn('The lantern preview could not start.', error);
     return null;
   }
 
+  // Only a small pane of the lantern uses this fullscreen refraction pass.
+  renderer.transmissionResolutionScale = .38;
   renderer.toneMapping = THREE.ACESFilmicToneMapping;
   renderer.toneMappingExposure = 1.05;
   const scene = new THREE.Scene();
@@ -30,7 +32,8 @@ export function createLanternStage(element) {
   // A moving, torch-coloured key light and a quiet blue fill reveal the faces.
   const light = new THREE.DirectionalLight(0xffbb77, lightIntensity);
   light.castShadow = true;
-  light.shadow.mapSize.set(1024, 1024);
+  const shadowPixels = lean ? 384 : 512;
+  light.shadow.mapSize.set(shadowPixels, shadowPixels);
   Object.assign(light.shadow.camera, {
     left: -300, right: 300, top: 300, bottom: -300, near: 1, far: 1600,
   });
@@ -41,7 +44,9 @@ export function createLanternStage(element) {
   const fill = new THREE.DirectionalLight(0x8abfff, 1.1);
   scene.add(light, light.target, fill, fill.target);
 
-  renderer.shadowMap.enabled = true;
+  // Page cast shadows remain in CSS. The tiny 3D model doesn't need
+  // a second shadow render on mobile, where only its own frame receives it.
+  renderer.shadowMap.enabled = !lean;
   renderer.shadowMap.type = THREE.PCFShadowMap;
   element.replaceChildren(renderer.domElement);
   const lightOffset = new THREE.Vector3();

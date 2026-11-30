@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 420" width="1000" height="420" role="img" aria-labelledby="title desc">
+  <title id="title">Layers of the film prototype</title>
+  <desc id="desc">An illustrative timeline shows shots and shadows, the CapCut edit, and narration on a separate audio track.</desc>
+  <defs>
+    <linearGradient id="bg" x2="1" y2="1" gradientUnits="objectBoundingBox"><stop stop-color="#292019"/><stop offset="1" stop-color="#171511"/></linearGradient>
+    <linearGradient id="film" x2="1" y2="0"><stop stop-color="#9e5b35"/><stop offset="1" stop-color="#694631"/></linearGradient>
+    <pattern id="lines" width="94" height="54" patternUnits="userSpaceOnUse"><path d="M94 0H0v54" fill="none" stroke="#584637" stroke-opacity=".58"/></pattern>
+  </defs>
+  <rect x="1" y="1" width="998" height="418" rx="11" fill="url(#bg)" stroke="#816345" stroke-width="2"/>
+  <g font-family="Arial, sans-serif">
+    <text x="35" y="49" fill="#f5e5ce" font-size="29" font-weight="700">Building the short cut</text>
+    <text x="37" y="78" fill="#dbbf9f" font-size="16">CIM220  /  EDITING WORKFLOW</text>
+    <text x="35" y="143" fill="#f5e5ce" font-size="22" font-weight="700">Shots</text>
+    <text x="35" y="164" fill="#d8bb9a" font-size="14">Runway · selected clips</text>
+    <text x="35" y="220" fill="#f5e5ce" font-size="22" font-weight="700">Edit</text>
+    <text x="35" y="241" fill="#d8bb9a" font-size="14">CapCut</text>
+    <text x="35" y="296" fill="#f5e5ce" font-size="22" font-weight="700">Narration</text>
+    <text x="35" y="317" fill="#d8bb9a" font-size="14">ElevenLabs v4</text>
+  </g>
+  <rect x="231" y="106" width="734" height="238" fill="url(#lines)" stroke="#5f4a39"/>
+  <g fill="url(#film)" stroke="#bc8257">
+    <rect x="244" y="121" width="174" height="46" rx="4"/>
+    <rect x="429" y="121" width="108" height="46" rx="4"/>
+    <rect x="551" y="121" width="148" height="46" rx="4"/>
+    <rect x="709" y="121" width="242" height="46" rx="4"/>
+  </g>
+  <g fill="#d3ab73" opacity=".70">
+    <path d="M272 156q18-28 34-17t25-7l10 24zM457 156l18-23 18 12 13-10 11 21zM589 156l20-25 16 23 17-13 26 15zM773 156l18-25 24 19 10-14 14 20z"/>
+  </g>
+  <g fill="#493f57" stroke="#a393a9">
+    <rect x="245" y="198" width="293" height="46" rx="4"/>
+    <rect x="546" y="198" width="177" height="46" rx="4"/>
+    <rect x="731" y="198" width="220" height="46" rx="4"/>
+  </g>
+  <g fill="#e8d8e9" font-family="Arial,sans-serif" font-size="16">
+    <text x="259" y="227">Cave sequence</text><text x="560" y="227">Shadow layers</text><text x="745" y="227">Modern routine</text>
+  </g>
+  <rect x="245" y="271" width="706" height="46" rx="4" fill="#274742" stroke="#86a69b"/>
+  <path d="M254 294h13l5-5 7 9 7-16 6 25 8-13 8 4 7-8 8 9 8-14 8 20 8-15 7 4h18l7-11 8 21 8-19 8 11 8-3 9 7 8-13 9 10h15l8-10 7 16 8-20 7 12 9 2h14l9-7 5 10 8-12 8 15 9-20 7 12 7-5 8 7h15l8-13 7 21 7-17 7 8 7-4 8 6 7-6h25l8-9 8 18 8-16 7 12 9-1 9-11 9 16 8-9 9 2h15l6-8 8 12 8-18 7 24 8-15 12 4 7-4h10" stroke="#c7ece2" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+  <path d="M546 107v238" stroke="#f8bb72" stroke-width="2" opacity=".78"/>
+  <path d="m540 106 6 7 6-7z" fill="#f8bb72"/>
+  <text x="35" y="382" font-family="Arial,sans-serif" font-size="15" fill="#d1b89c">Illustrated workflow · not a screenshot of the final timeline</text>
+</svg>

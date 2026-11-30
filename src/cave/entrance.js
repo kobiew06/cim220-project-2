@@ -1,7 +1,7 @@
 import * as THREE from 'three';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import caveUrl from '../assets/cave.glb?url';
-import { caveRevealStart, caveRevealEnd } from '../page/scroll-mode.js';
+import { caveRevealStart, caveRevealEnd, mobileLayout } from '../page/scroll-mode.js';
 
 export function createCaveEntrance(onReady) {
   const section = document.querySelector('.cave-entrance');
@@ -73,6 +73,7 @@ export function createCaveEntrance(onReady) {
   let pickedUp = false;
   let lastWidth;
   let lastHeight;
+  let previousHandoff;
   function disposeModel(model) {
     const materials = new Set();
     const textures = new Set();
@@ -110,7 +111,7 @@ export function createCaveEntrance(onReady) {
       object.material.onBeforeCompile = shadeCaveInterior;
     });
     scene.add(model);
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 1.5));
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio, mobileLayout.matches ? 1.5 : 1.2));
     renderer.toneMapping = THREE.ACESFilmicToneMapping;
     renderer.domElement.setAttribute('aria-hidden', 'true');
     view.prepend(renderer.domElement);
@@ -133,6 +134,8 @@ export function createCaveEntrance(onReady) {
       const length = section.offsetHeight;
       const distance = window.scrollY / length;
       const handoff = THREE.MathUtils.smoothstep(distance, caveRevealStart, caveRevealEnd);
+      if (handoff === 1 && previousHandoff === 1) return null;
+      previousHandoff = handoff;
       const approaching = handoff > 0 && handoff < 1;
       // Cancel the document's vertical motion during the approach. The title
       // grows in place and meets its normal document position at the join.

@@ -67,7 +67,7 @@ export function createImageReveals(scene) {
   let disposed = false;
   const measureEntry = (entry) => {
     const rect = entry.image.getBoundingClientRect();
-    entry.rect = { left: rect.left, width: rect.width, height: rect.height };
+    entry.rect = { left: rect.left, top: rect.top + window.scrollY, width: rect.width, height: rect.height };
     if (!entry.mesh || !rect.width || !rect.height) return;
     const uniforms = entry.mesh.material.uniforms;
     uniforms.uSize.value.set(rect.width, rect.height);
@@ -132,7 +132,7 @@ export function createImageReveals(scene) {
       for (const entry of entries) {
         if (!entry.mesh || !entry.rect) continue;
         const rect = entry.rect;
-        const documentTop = entry.image.getBoundingClientRect().top + window.scrollY;
+        const documentTop = rect.top;
         const top = documentTop - origin;
         entry.mesh.visible = top + rect.height >= 0 && top <= height;
         if (!entry.mesh.visible) continue;

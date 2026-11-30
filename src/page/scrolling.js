@@ -3,28 +3,43 @@ import 'lenis/dist/lenis.css';
 import { gsap } from 'gsap';
 import { caveRevealStart, caveRevealEnd, mobileLayout } from './scroll-mode.js';
 
-let lenis;
-const configure = () => {
-  lenis?.destroy();
-  lenis = new Lenis({
-    lerp: 0.12,
-    smoothWheel: true,
-    virtualScroll: () => !document.documentElement.classList.contains('is-loading'),
-    syncTouch: mobileLayout.matches,
-    syncTouchLerp: 0.13,
-    touchInertiaExponent: 1.25,
-    anchors: true,
-    autoRaf: false,
-    respectReducedMotion: false,
-  });
-};
-configure();
-mobileLayout.addEventListener('change', configure);
-
 const enterCaveLink = document.querySelector('.cave-controls a');
 const entrance = document.querySelector('.cave-entrance');
 const project = document.querySelector('#project');
 const header = document.querySelector('.site-header');
+
+let lenis;
+const allowVirtualScroll = (gesture) => {
+  const { event } = gesture;
+  if (document.documentElement.classList.contains('is-loading')) return false;
+  if (!event.type.startsWith('touch')) return true;
+  if (!mobileLayout.matches || entrance.hidden) return false;
+  // Keep Lenis's touch lifecycle intact, but do not fling past the tunnel.
+  if (event.type === 'touchend') {
+    gesture.deltaX = 0;
+    gesture.deltaY = 0;
+    return true;
+  }
+  // Leave touch gestures native below the cave, including the gallery.
+  return lenis?.isLocked || window.scrollY < Math.ceil(entrance.offsetHeight * caveRevealEnd);
+};
+const configure = () => {
+  lenis?.destroy();
+  lenis = new Lenis({
+    lerp: 0.12,
+    // Keep wheel/trackpad native. Touch synchronisation is scoped above.
+    smoothWheel: false,
+    virtualScroll: allowVirtualScroll,
+    syncTouch: mobileLayout.matches,
+    anchors: true,
+    autoRaf: false,
+    respectReducedMotion: false,
+  });
+  enterCaveLink.hidden = !mobileLayout.matches;
+};
+configure();
+mobileLayout.addEventListener('change', configure);
+
 const caveTravelDuration = 3.5;
 const caveRevealDuration = 1.3;
 let previousScroll = window.scrollY;
@@ -67,6 +82,15 @@ function scrollTo(target, { duration, lock = false, onComplete } = {}) {
     onComplete,
     userData: { siteNavigation: true },
   });
+}
+
+export function nudgeLanternScroll(delta) {
+  if (!Number.isFinite(delta) || Math.abs(delta) < 1 || lenis.isLocked) return false;
+  const current = lenis.actualScroll;
+  const destination = Math.max(0, Math.min(lenis.limit, Math.round(current + delta)));
+  if (destination === current) return false;
+  lenis.scrollTo(destination, { immediate: true, userData: { siteNavigation: true } });
+  return true;
 }
 
 const finishCaveReveal = () => {

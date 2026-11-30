@@ -21,6 +21,20 @@
   pointer-events: auto;
 }
 .site-mark { width: 10px; height: 10px; border-radius: 50%; background: currentColor; }
+.site-header-brand { display: flex; align-items: center; gap: .15rem; }
+.presentation-header-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding-inline: .35rem;
+  color: inherit;
+  font-size: .83rem;
+  font-weight: 600;
+  text-underline-offset: .23em;
+  white-space: nowrap;
+  pointer-events: auto;
+}
+.presentation-header-link:hover, .presentation-header-link:focus-visible { text-decoration-thickness: 2px; }
 .nav-toggle { display: none; }
 .site-header nav { position: relative; display: flex; align-items: center; gap: 26px; pointer-events: auto; }
 .site-header nav a {

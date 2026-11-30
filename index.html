@@ -33,18 +33,22 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Space+Grotesk:wght@600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="./src/styles/index.css">
+  <script type="module" src="./src/film.js"></script>
   <script type="module" src="./src/main.js" onerror="document.documentElement.classList.remove('is-loading')"></script>
 </head>
 <body id="top">
   <div class="animation-stage" id="animation-stage" aria-hidden="true"></div>
   <div class="lantern-drag-hint" hidden>
     <img src="./src/assets/hand.png" alt="" width="28" height="28">
-    <span>Try dragging the lantern</span>
+    <span>Drag the lantern. Hold at an edge to scroll.</span>
   </div>
   <header class="site-header">
-    <a class="site-name" href="#top" aria-label="The Allegory of the Cave — back to top">
-      <span class="site-mark" aria-hidden="true"></span>
-    </a>
+    <div class="site-header-brand">
+      <a class="site-name" href="#top" aria-label="The Allegory of the Cave — back to top">
+        <span class="site-mark" aria-hidden="true"></span>
+      </a>
+      <a class="presentation-header-link" href="%BASE_URL%present/?edition=23b" aria-label="Present the CIM220 slide deck">Present</a>
+    </div>
     <button class="nav-toggle" type="button" aria-label="Open navigation" aria-controls="main-navigation" aria-expanded="false">
       <span aria-hidden="true"></span>
       <span aria-hidden="true"></span>
@@ -54,7 +58,8 @@
       <a href="#top">Intro</a>
       <a href="#film">Film</a>
       <a href="#psychology">Psychology</a>
-      <a href="#artwork">Artwork</a>
+      <a href="#artwork">Gallery</a>
+      <a href="#process">Process</a>
       <a href="#team">Team</a>
     </nav>
   </header>
@@ -63,7 +68,7 @@
     <div class="cave-view">
       <div class="cave-controls">
         <p class="cave-instructions">Scroll down to enter the cave</p>
-        <a href="#project" hidden>Enter cave <span aria-hidden="true">↓</span></a>
+        <a href="#project" hidden>Enter cave <span class="text-arrow text-arrow--down" aria-hidden="true"></span></a>
       </div>
     </div>
   </section>
@@ -73,51 +78,132 @@
       <div class="intro-heading">
         <div class="intro-title">
           <p class="eyebrow">CIM220 · Project 2</p>
-          <h1 tabindex="-1">The Allegory of the Cave</h1>
+          <div class="intro-title-line">
+            <h1 tabindex="-1">The Allegory of the Cave</h1>
+            <a class="presentation-link" href="%BASE_URL%present/?edition=23b" aria-label="Present the CIM220 slide deck">
+              <svg viewBox="0 0 20 20" width="15" height="15" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3.5h14v9H3zm7 9v4m-3 0h6"/></svg>
+              Present
+            </a>
+          </div>
         </div>
-        <p class="intro-copy">Our project looks at how people can get stuck in things that feel normal, such as work, habits or addiction. What happens when you stop and question the cycle?</p>
+        <p class="intro-copy">What happens when the routines we live by start to feel like the only way to live?</p>
       </div>
       <figure class="reference-image hero-image">
-        <!-- Example image. Replace the src with the group's finished image when ready. -->
-        <img src="https://images.unsplash.com/photo-1694668726784-b99875a4bffb?auto=format&amp;fit=crop&amp;w=1800&amp;q=85" data-reveal-src="https://images.unsplash.com/photo-1657700099829-9da9a907c0fa?auto=format&amp;fit=crop&amp;w=1200&amp;q=80" alt="A person silhouetted inside a cave. The lantern's light reveals a second view of sunlight entering a cave." fetchpriority="high">
+        <img src="%BASE_URL%media/cave-shadows.webp" data-reveal-src="%BASE_URL%media/modern-day-cave.webp" alt="A seated figure faces firelit shadows. Moving the lantern reveals the same figure facing a TV in a modern living room." fetchpriority="high">
         <figcaption>
-          <span>Example images · Follow the light</span>
-          <a href="https://unsplash.com/es/fotos/una-persona-parada-en-la-cima-de-una-roca-bajo-una-luz-SxigExTctZY" target="_blank" rel="noreferrer">Photo by Mohammad Alizade / Unsplash</a>
-          <a href="https://unsplash.com/photos/a-light-in-a-cave-50N-igfAvxM" target="_blank" rel="noreferrer">Hidden photo by Alec Krum / Unsplash</a>
+          <span>Move the lantern over the cave wall to reveal the modern room. <a href="#reveal-pair">See both frames</a>.</span>
+          <span>Concept: Kobie Wildermoth and Brodey Bright. Images: generated with ChatGPT.</span>
         </figcaption>
       </figure>
     </section>
 
-    <section class="content-section dark-section" id="film" aria-labelledby="film-heading">
+    <section class="content-section dark-section shadow-wall" id="film" aria-labelledby="film-heading">
+      <svg class="wall-shadow wall-shadow--watchers" data-wall-shadow viewBox="0 0 320 192" aria-hidden="true" focusable="false">
+        <defs>
+          <filter id="penumbra-watchers" x="-18%" y="-20%" width="136%" height="140%">
+            <feTurbulence type="fractalNoise" baseFrequency=".042 .086" numOctaves="2" seed="24" result="basalt"/>
+            <feDisplacementMap in="SourceGraphic" in2="basalt" scale="10" xChannelSelector="R" yChannelSelector="G"/>
+            <feGaussianBlur stdDeviation="3.6 2.05"/>
+          </filter>
+          <mask id="spill-watchers"><ellipse cx="160" cy="105" rx="158" ry="99" fill="url(#cutoff-watchers)"/></mask>
+          <radialGradient id="cutoff-watchers" cx=".5" cy=".55" r=".56">
+            <stop offset=".46" stop-color="white"/>
+            <stop offset="1" stop-color="black"/>
+          </radialGradient>
+        </defs>
+        <g mask="url(#spill-watchers)" fill="#080706" opacity=".94">
+          <g filter="url(#penumbra-watchers)"><path d="M-22 200 8 154c12-13 31-15 48-23l10-11 3-16-9-6-8-15-5-2-2-5 5-12-2-12c1-15 14-31 31-37 24-12 46-1 52 13 4 9 2 20 1 26l7 8c3 3 2 7-3 9l-6 3 1 10-4 7-15 4 2 16 17 12 25 9 18 29 11 32z"/>
+        <path d="M152 205l-1-41 12-31 18-15 15-9 2-15-10-7-3-14-7-4 1-4 8-9 1-12c3-24 22-43 46-35 20 5 33 22 32 40l-3 14 8 11-3 5-6 2-2 11-9 9-1 11 19 15 23 13 35 49z"/>
+        <path d="M121 162c10-16 34-31 47-47l14-24 5-3 3 5-4 17 12-16 4 1-11 23-16 22-17 27z" opacity=".69"/></g>
+        </g>
+      </svg>
       <div class="section-heading">
         <div>
           <p class="eyebrow">01 · Project film</p>
           <h2 id="film-heading">The film</h2>
         </div>
-        <p>(film info goes here)</p>
+        <p>A short film prototype about the routines we rarely stop to question.</p>
       </div>
-      <p class="plain-placeholder">(film embed goes here)</p>
+      <div class="film-copy">
+        <div class="film-player" data-film-player hidden></div>
+        <p class="film-note" data-film-note>The short cut is shown with the project presentation. The online video will play here once the link is added.</p>
+        <a class="film-link" data-film-link hidden>Watch on YouTube</a>
+        <details class="film-credits" id="stock-credits">
+          <summary>Film credits</summary>
+          <dl>
+            <div><dt>Editing</dt><dd>CapCut</dd></div>
+            <div><dt>Selected generated shots</dt><dd>Runway</dd></div>
+            <div><dt>Narration</dt><dd>Cornelius · ElevenLabs v4</dd></div>
+          </dl>
+          <div class="stock-credits">
+            <p class="stock-credits-label">Stock footage sources</p>
+            <ul>
+              <li><a href="https://www.pexels.com/video/burning-woods-on-a-fireplace-for-heat-and-light-3558454/" target="_blank" rel="noopener noreferrer">Fireplace embers</a><span>Neil Hedley · Pexels</span></li>
+              <li><a href="https://www.pexels.com/video/the-sound-of-an-alarm-going-off-1551489/" target="_blank" rel="noopener noreferrer">6:30 alarm</a><span>Marcus Valle · Pexels</span></li>
+              <li><a href="https://mixkit.co/free-stock-video/man-brushing-his-teeth-in-a-very-close-shot-36105/" target="_blank" rel="noopener noreferrer">Brushing teeth</a><span>Mixkit</span></li>
+              <li><a href="https://www.pexels.com/video/pouring-cereals-in-a-bowl-4820889/" target="_blank" rel="noopener noreferrer">Pouring cereal</a><span>Ketut Subiyanto · Pexels</span></li>
+              <li><a href="https://www.pexels.com/video/a-man-is-driving-a-car-in-the-city-16653342/" target="_blank" rel="noopener noreferrer">Driving</a><span>Erik Mclean · Pexels</span></li>
+              <li><a href="https://www.pexels.com/video/person-typing-on-a-keyboard-8212370/" target="_blank" rel="noopener noreferrer">Typing at work</a><span>ArtHouse Studio · Pexels</span></li>
+              <li><a href="https://mixkit.co/free-stock-video/eating-fettuccine-2434/" target="_blank" rel="noopener noreferrer">Eating fettuccine</a><span>Mixkit</span></li>
+            </ul>
+          </div>
+        </details>
+      </div>
     </section>
 
-    <section class="content-section psychology-section" id="psychology" aria-labelledby="psychology-heading">
+    <section class="content-section psychology-section shadow-wall" id="psychology" aria-labelledby="psychology-heading">
+      <svg class="wall-shadow wall-shadow--turning" data-wall-shadow viewBox="0 0 320 192" aria-hidden="true" focusable="false">
+        <defs>
+          <filter id="penumbra-turning" x="-18%" y="-20%" width="136%" height="140%">
+            <feTurbulence type="fractalNoise" baseFrequency=".042 .086" numOctaves="2" seed="21" result="basalt"/>
+            <feDisplacementMap in="SourceGraphic" in2="basalt" scale="10" xChannelSelector="R" yChannelSelector="G"/>
+            <feGaussianBlur stdDeviation="3.6 2.05"/>
+          </filter>
+          <mask id="spill-turning"><ellipse cx="160" cy="105" rx="158" ry="99" fill="url(#cutoff-turning)"/></mask>
+          <radialGradient id="cutoff-turning" cx=".5" cy=".55" r=".56">
+            <stop offset=".46" stop-color="white"/>
+            <stop offset="1" stop-color="black"/>
+          </radialGradient>
+        </defs>
+        <g mask="url(#spill-turning)" fill="#080706" opacity=".94">
+          <g filter="url(#penumbra-turning)"><path d="M-14 214 26 191l28-32 16-29c5-14 19-27 43-33l13-12 6-20-4-13 4-18c8-19 30-29 52-23 14 4 22 14 25 28l-2 11 11 12c3 4 0 8-6 9l-3 1 1 8-5 2-2 13c-4 7-15 8-22 4l-3 16 17 15 32 14 31 29 26 32z"/>
+        <path d="M94 186c-10-22-5-38 8-51 5-5 11-9 18-12-6 15-7 28-5 40l13 50h-29z" opacity=".68"/>
+        <path d="M213 170c21-8 37-25 57-46l18-28 10-7 10-12 5 2-8 17 14-8 8 1-14 14 14-6 4 4-19 13-12 12-33 45-20 14z" opacity=".65"/></g>
+        </g>
+      </svg>
       <div class="section-heading">
         <div>
           <p class="eyebrow">02 · Context</p>
           <h2 id="psychology-heading">The psychology of the cave</h2>
         </div>
-        <p>(explain the idea here)</p>
+        <p>Plato’s prisoners mistake shadows for the whole world. What might our own habits keep out of view?</p>
       </div>
       <figure class="reference-image cave-light-image">
-        <!-- Example image for the allegory's light and shadow. -->
         <img src="https://images.unsplash.com/photo-1657700099829-9da9a907c0fa?auto=format&amp;fit=crop&amp;w=1200&amp;q=80" alt="Sunlight falling into a dark cave, showing the contrast between shadow and light." loading="lazy" decoding="async">
         <figcaption>
-          <span>Example image</span>
+          <span>Light entering a cave</span>
           <a href="https://unsplash.com/photos/a-light-in-a-cave-50N-igfAvxM" target="_blank" rel="noreferrer">Photo by Alec Krum / Unsplash</a>
         </figcaption>
       </figure>
+      <div class="context-copy">
+        <h3>Why familiar cues matter</h3>
+        <p>A familiar place or object can prompt a routine without much deliberate thought. A study of students changing universities found that habits such as watching TV were more likely to persist when the surrounding cues stayed familiar. We use that idea as a lens for the project: what happens when you notice the cue before following the routine?</p>
+        <a href="https://doi.org/10.1037/0022-3514.88.6.918">Further reading: Wood, Tam and Guerrero Witt (2005)</a>
+      </div>
+      <aside class="habit-panel" data-lantern-shadow aria-labelledby="habit-heading">
+        <div class="habit-body">
+          <p class="eyebrow">The modern cave</p>
+          <h3 id="habit-heading">When routine becomes a rut</h3>
+          <p>Routines are useful. You don’t need to decide from scratch how to get ready every morning. But your day can keep running the same way even after you stop enjoying it. The alarm goes off, you reach for your phone, and before you’ve decided how to start the day, you’re already scrolling.</p>
+          <p>In one field experiment, regular cinema popcorn eaters ate about as much stale popcorn as fresh popcorn at the cinema, despite liking the stale popcorn less. Away from that familiar setting, the pattern didn’t hold. It’s a small example of how what we do can outlast what we want.</p>
+          <p>Familiarity isn’t the same as habit. The <a href="https://pubmed.ncbi.nlm.nih.gov/28263645/">mere-exposure research Emily Ryan shared</a> looks at how seeing something more than once can change how much we like it. Habit is about what we do when a familiar cue comes back.</p>
+          <p>That’s our modern cave: not every routine is a trap, but a familiar cue can make the usual response feel like the only one. The lantern gives you a moment to notice what’s there before you keep moving.</p>
+          <a href="https://pubmed.ncbi.nlm.nih.gov/21859902/">Read the study: Neal et al. (2011)</a>
+        </div>
+      </aside>
       <div class="resource-row">
-        <p>Supporting resource</p>
-        <p class="plain-placeholder">(image link goes here)</p>
+        <p>The original allegory</p>
+        <a href="https://classics.mit.edu/Plato/republic.8.vii.html">Read Plato’s <cite>Republic</cite>, Book VII</a>
       </div>
     </section>
 
@@ -125,31 +211,248 @@
       <div class="section-heading">
         <div>
           <p class="eyebrow">03 · Visual work</p>
-          <h2 id="artwork-heading">Artwork and process</h2>
+          <h2 id="artwork-heading">The Gallery</h2>
         </div>
-        <p>(art goes here)</p>
+        <p>Seven works on light, perception and what we mistake for reality.</p>
       </div>
-      <figure class="reference-image artwork-image">
-        <!-- Example image. Replace with the group's artwork when ready. -->
-        <img src="https://images.unsplash.com/photo-1667657822333-504733ffa855?auto=format&amp;fit=crop&amp;w=1200&amp;q=80" alt="A lone figure inside a cave facing a bright opening." loading="lazy" decoding="async">
-        <figcaption>
-          <span>Example image</span>
-          <a href="https://unsplash.com/fr/photos/personne-a-linterieur-de-la-grotte-W15xHUkGbuA" target="_blank" rel="noreferrer">Photo by Daniel Lincoln / Unsplash</a>
-        </figcaption>
-      </figure>
+      <div class="gallery-wall" data-beam-gallery id="gallery-wall">
+        <div class="gallery-wall-guide">
+          <div>
+            <p class="eyebrow">The cave wall · 01–07</p>
+            <p id="gallery-passage-help">Open a work to pause and read. Use the arrows to move between frames.</p>
+            <p data-beam-help hidden>Hold the lantern in the middle to pause. Move it towards either side to speed up in that direction.</p>
+          </div>
+          <button class="gallery-opener gallery-show-all" type="button" data-gallery-show-all aria-pressed="false" hidden>Show all artwork</button>
+        </div>
+        <div class="gallery-entrance">
+          <div class="gallery-arrows" hidden>
+            <button class="gallery-opener gallery-autoplay" type="button" data-wall-toggle>Pause<span class="sr-only"> gallery autoplay</span></button>
+            <button class="gallery-opener" type="button" data-wall-prev aria-label="Previous gallery frame" aria-controls="gallery-passage"><span class="text-arrow text-arrow--left" aria-hidden="true"></span></button>
+            <span class="gallery-progress" aria-live="off">01 / 07</span>
+            <button class="gallery-opener" type="button" data-wall-next aria-label="Next gallery frame" aria-controls="gallery-passage"><span class="text-arrow text-arrow--right" aria-hidden="true"></span></button>
+          </div>
+        </div>
+        <div class="gallery-frames" id="gallery-passage" role="region" aria-label="Looping artwork gallery" aria-describedby="gallery-passage-help" tabindex="0">
+          <figure class="reference-image gallery-frame gallery-fine-art" style="--art-ratio: 1.6018307" data-gallery-item data-title="Plato’s Cave" data-description="Saenredam puts the prisoners, the fire and the way out in the same engraving. As viewers we can see the machinery of the illusion that the people facing the wall cannot." data-credit="Jan Saenredam, engraving after Cornelis Cornelisz. van Haarlem. Rijksmuseum, RP-P-1887-A-11925. Public domain." data-source="https://www.rijksmuseum.nl/en/collection/object/Grot-van-Plato--65c299786e2ec881e152be09a64515a5" data-source-label="Rijksmuseum">
+            <div class="frame-recess"><span class="frame-image-slot"><img src="%BASE_URL%media/artwork/saenredam.webp" alt="An engraving of people facing shadows in a cave divided by a wall." width="1400" height="874" loading="eager" decoding="async"></span></div>
+            <figcaption><span class="frame-id">01</span><span class="frame-label"><strong>Plato’s Cave</strong><span>Jan Saenredam · 1604</span></span></figcaption>
+          </figure>
+          <figure class="reference-image gallery-frame gallery-fine-art" style="--art-ratio: 1.3245033" data-gallery-item data-title="The Pier with a Lamp" data-description="Piranesi uses stairs, bridges and towering stonework to make this imagined prison feel almost navigable. The lamp gives you a point to look at, but it does not tell you how to get out." data-credit="Giovanni Battista Piranesi, etching from Imaginary Prisons. The Metropolitan Museum of Art, 37.45.3(29). Public domain." data-source="https://www.metmuseum.org/art/collection/search/362463" data-source-label="The Met">
+            <div class="frame-recess"><span class="frame-image-slot"><img src="%BASE_URL%media/artwork/piranesi.webp" alt="An etching of vast interior staircases and arches with a lamp suspended from a pier." width="600" height="453" loading="eager" decoding="async"></span></div>
+            <figcaption><span class="frame-id">02</span><span class="frame-label"><strong>The Pier with a Lamp</strong><span>Giovanni Battista Piranesi · c. 1749–50</span></span></figcaption>
+          </figure>
+          <figure class="reference-image gallery-frame gallery-fine-art" style="--art-ratio: 0.8300000" data-gallery-item data-title="The Repentant Magdalen" data-description="A single candle and its reflection decide what we can see. The painting lets the darkness conceal details rather than just filling it with black." data-credit="Georges de La Tour, oil on canvas. National Gallery of Art, Ailsa Mellon Bruce Fund, 1974.52.1. Open access." data-source="https://www.nga.gov/artworks/54386-repentant-magdalen" data-source-label="National Gallery of Art">
+            <div class="frame-recess"><span class="frame-image-slot"><img src="%BASE_URL%media/artwork/la-tour.jpg" alt="A woman in a dark room beside a candle, its reflection and a skull." width="996" height="1200" loading="eager" decoding="async"></span></div>
+            <figcaption><span class="frame-id">03</span><span class="frame-label"><strong>The Repentant Magdalen</strong><span>Georges de La Tour · c. 1635–40</span></span></figcaption>
+          </figure>
+          <figure class="reference-image gallery-frame gallery-fine-art" style="--art-ratio: 1.2401656" data-gallery-item data-title="Virgil’s Tomb by Moonlight" data-description="Moonlight picks out the sky while a warmer light gives away the seated figure. Set beside Plato’s Cave, the painting asks what you notice when different lights pull your eye in different directions." data-credit="Joseph Wright of Derby, oil on canvas. The Metropolitan Museum of Art, 2013.155. Public domain." data-source="https://www.metmuseum.org/art/collection/search/441769" data-source-label="The Met">
+            <div class="frame-recess"><span class="frame-image-slot"><img src="%BASE_URL%media/artwork/wright.webp" alt="A small figure sits in an amber-lit niche below trees and a moonlit sky." width="599" height="483" loading="eager" decoding="async"></span></div>
+            <figcaption><span class="frame-id">04</span><span class="frame-label"><strong>Virgil’s Tomb by Moonlight</strong><span>Joseph Wright of Derby · 1779</span></span></figcaption>
+          </figure>
+          <figure class="reference-image gallery-frame gallery-fine-art" style="--art-ratio: 0.7141667" data-gallery-item data-title="The Sleep of Reason Produces Monsters" data-description="When the figure stops looking, the darkness fills with creatures. It gives the cave a different question: how much of what we see do we supply ourselves?" data-credit="Francisco de Goya, etching and aquatint from Los Caprichos. The Metropolitan Museum of Art, 1986.1180.895. Public domain." data-source="https://www.metmuseum.org/art/collection/search/334453" data-source-label="The Met">
+            <div class="frame-recess"><span class="frame-image-slot"><img src="%BASE_URL%media/artwork/goya.jpg" alt="A figure slumps over a desk as owls and bats emerge from the darkness." width="857" height="1200" loading="eager" decoding="async"></span></div>
+            <figcaption><span class="frame-id">05</span><span class="frame-label"><strong>The Sleep of Reason Produces Monsters</strong><span>Francisco Goya · 1799</span></span></figcaption>
+          </figure>
+          <figure class="reference-image gallery-frame gallery-fine-art" style="--art-ratio: 0.6280000" data-gallery-item data-title="The Old Violin" data-description="Painted objects look as though they project from a door. Like Magritte’s work in Emily’s featured pick below, the illusion depends on mistaking a flat image for a physical object." data-credit="William Michael Harnett, oil on canvas. National Gallery of Art, Washington. Open access." data-source="https://www.nga.gov/artworks/79531-old-violin" data-source-label="National Gallery of Art">
+            <div class="frame-recess"><span class="frame-image-slot"><img src="%BASE_URL%media/artwork/harnett.webp" alt="A violin, sheet music and other objects painted to look as though they hang from a door." width="785" height="1250" loading="eager" decoding="async"></span></div>
+            <figcaption><span class="frame-id">06</span><span class="frame-label"><strong>The Old Violin</strong><span>William Michael Harnett · 1886</span></span></figcaption>
+          </figure>
+          <figure class="reference-image gallery-frame gallery-fine-art" style="--art-ratio: 1.3793103" data-gallery-item data-title="Dance (Dead Woman)" data-description="Emily introduced Orozco through his mural Gods of the Modern World. This is a different work by the same artist. Here the figures draw our attention towards the reclining body, a contrast to Plato’s crowd looking at a wall." data-credit="José Clemente Orozco, lithograph. Smithsonian American Art Museum, 1971.329. Smithsonian Open Access (CC0)." data-source="https://americanart.si.edu/artwork/dance-dead-woman-mujeres-i-1935-reclining-figure-19059" data-source-label="Smithsonian American Art Museum">
+            <div class="frame-recess"><span class="frame-image-slot"><img src="%BASE_URL%media/artwork/orozco.jpg" alt="A black-and-white lithograph with a reclining figure and figures gathered around it." width="960" height="696" loading="eager" decoding="async"></span></div>
+            <figcaption><span class="frame-id">07</span><span class="frame-label"><strong>Dance (Dead Woman)</strong><span>José Clemente Orozco · 1935</span><span class="frame-tag">Artist introduced by Emily</span></span></figcaption>
+          </figure>
+        </div>
+      </div>
+      <article class="gallery-feature" data-lantern-shadow id="magritte" aria-labelledby="magritte-title">
+        <div class="gallery-feature-copy">
+          <p class="eyebrow">Emily Ryan’s featured pick</p>
+          <h3 id="magritte-title"><cite>The Human Condition</cite></h3>
+          <p class="gallery-feature-byline">René Magritte · 1933 · Oil on canvas</p>
+          <p>At first it looks like you’re looking through a window. Look for the easel legs and the thin edge of the canvas. The painting lines up with the scene behind it so neatly that you can miss where one ends and the other starts.</p>
+          <p>That’s the question we’re asking with the lantern: if the image fits what you expect to see, what would make you look again?</p>
+          <a class="gallery-feature-link" href="https://www.nga.gov/artworks/70170-la-condition-humaine" target="_blank" rel="noopener noreferrer">See the original at the National Gallery of Art <span class="text-arrow text-arrow--out" aria-hidden="true"></span></a>
+          <a class="gallery-feature-secondary" href="https://www.youtube.com/watch?v=kn7xFPDYl8I" target="_blank" rel="noopener noreferrer">Watch the museum’s miniature demonstration <span class="text-arrow text-arrow--out" aria-hidden="true"></span></a>
+        </div>
+      </article>
+      <div class="gallery-context">
+        <h3>What does the light let you see?</h3>
+        <p>Saenredam lets us see what the prisoners can’t: who makes the shadows. Piranesi and Wright make the way out harder to read. Harnett shows how little it takes to believe an illusion, even in full light.</p>
+      </div>
+      <div class="visual-references" aria-labelledby="visual-reference-title">
+        <p class="eyebrow">References gathered by Emily Ryan</p>
+        <h3 id="visual-reference-title">Other ways to see the cave</h3>
+        <div class="visual-reference-grid" data-lantern-stop="group">
+          <article data-lantern-shadow>
+            <p class="visual-reference-kind">01 / Installation</p>
+            <h4><cite>Descent into Limbo</cite></h4>
+            <p class="visual-reference-byline">Anish Kapoor · 1992</p>
+            <p>A real opening in the floor can look like a flat black circle. It’s a useful comparison for the lantern: the light changes what you can tell about the surface in front of you.</p>
+            <a href="https://anishkapoor.com/180/in-conversation-with-john-tusa-2" target="_blank" rel="noopener noreferrer">Read Kapoor on the work <span class="text-arrow text-arrow--out" aria-hidden="true"></span></a>
+          </article>
+          <article data-lantern-shadow>
+            <p class="visual-reference-kind">02 / Mural</p>
+            <h4><cite>Gods of the Modern World</cite></h4>
+            <p class="visual-reference-byline">José Clemente Orozco · 1932–34</p>
+            <p>Emily’s original Orozco reference was this mural panel. Orozco stages a lesson led by skeletons in academic robes, asking what happens when inherited authority goes unquestioned.</p>
+            <a href="https://hoodmuseum.dartmouth.edu/objects/p.934.13.17" target="_blank" rel="noopener noreferrer">View at the Hood Museum <span class="text-arrow text-arrow--out" aria-hidden="true"></span></a>
+          </article>
+          <article data-lantern-shadow>
+            <p class="visual-reference-kind">03 / Animation</p>
+            <h4><cite>Happiness</cite></h4>
+            <p class="visual-reference-byline">Steve Cutts · 2017</p>
+            <p>Cutts literalises the rat race. For our film, the useful parallel is how a sequence of ordinary actions makes a whole system feel normal without anyone saying it out loud.</p>
+            <a href="https://www.youtube.com/watch?v=e9dZQelULDk" target="_blank" rel="noopener noreferrer">Watch the original film <span class="text-arrow text-arrow--out" aria-hidden="true"></span></a>
+          </article>
+          <article data-lantern-shadow>
+            <p class="visual-reference-kind">04 / Interactive installation</p>
+            <h4><cite>Universe of Water Particles on a Rock where People Gather</cite></h4>
+            <p class="visual-reference-byline">teamLab · 2018–</p>
+            <p>A simulated waterfall changes course around people in the room. Our lantern works in a similar way: what appears on the wall depends on where you move.</p>
+            <a href="https://www.teamlab.art/w/iwa-waterparticles/" target="_blank" rel="noopener noreferrer">View the installation at teamLab <span class="text-arrow text-arrow--out" aria-hidden="true"></span></a>
+          </article>
+        </div>
+      </div>
     </section>
 
-    <section class="content-section team-section" id="team" aria-labelledby="team-heading">
-      <p class="eyebrow">04 · The group</p>
-      <h2 id="team-heading">People and roles</h2>
-      <ul class="team-list">
-        <li><span>Nikos Vasilellis</span><span>Story and script</span></li>
-        <li><span>Emily Ryan</span><span>Story edit, shot map and visual direction</span></li>
-        <li><span>Kobie Wildermoth</span><span>Website and structure</span></li>
+    <section class="content-section psychology-section shadow-wall" id="process" aria-labelledby="process-heading">
+      <svg class="wall-shadow wall-shadow--branches" data-wall-shadow viewBox="0 0 320 192" aria-hidden="true" focusable="false">
+        <defs>
+          <filter id="penumbra-branches" x="-18%" y="-20%" width="136%" height="140%">
+            <feTurbulence type="fractalNoise" baseFrequency=".042 .086" numOctaves="2" seed="24" result="basalt"/>
+            <feDisplacementMap in="SourceGraphic" in2="basalt" scale="10" xChannelSelector="R" yChannelSelector="G"/>
+            <feGaussianBlur stdDeviation="3.6 2.05"/>
+          </filter>
+          <mask id="spill-branches"><ellipse cx="160" cy="105" rx="158" ry="99" fill="url(#cutoff-branches)"/></mask>
+          <radialGradient id="cutoff-branches" cx=".5" cy=".55" r=".56">
+            <stop offset=".46" stop-color="white"/>
+            <stop offset="1" stop-color="black"/>
+          </radialGradient>
+        </defs>
+        <g mask="url(#spill-branches)" fill="#080706" opacity=".94">
+          <g filter="url(#penumbra-branches)"><path d="M-12 208 28 180l25-25 14-30 11-10 12-25L96 62l-9-25 8-28 11-18 13-7-9 28-4 25 12 31 5 22 14 12 21 3 21-6 23-16 17-8 22-3 27-11 16-13 36-12 10 6-30 12-16 15-26 11-19 3-22 14-19 6-27 18-5 17 14 32 37 32z"/>
+        <path d="M101 89 74 68 48 33 29 20 0 12-4 7l40 7 19 14 13 6 23 25 22 14zM136 109l12-30 13-13 10-34 17-22 2-21 5 0 2 23-18 32-4 27-11 13-7 23zM226 89l-4-18 4-19-3-25 4-2 8 30-4 17 7 11z"/>
+        <path d="M74 62 51 58 37 48 15 52l-3-3 26-8 17 10 11 0zM238 81l19 7 28 6 28-7 19 3 4 4-24-2-22 10-27-5-24-6zM168 67l15-10 13-6 14-14 9-4-3 6-16 17-20 9-10 9zM63 158l-20-12-18-3-18-16 4-2 18 13 19 1 22 14z" opacity=".72"/></g>
+        </g>
+      </svg>
+      <div class="section-heading">
+        <div><p class="eyebrow">04 · Production</p><h2 id="process-heading">Process and team</h2></div>
+        <p>How we built the film prototype and the interactive site.</p>
+      </div>
+      <div class="process-steps" data-lantern-stop="group">
+        <div><h3>01. One idea, two formats</h3><p>The film controls when you see the shift from the cave to ordinary life. On the site, you move the lantern and choose what to reveal. The two images use the same framing so the figure stays in place as the setting changes.</p></div>
+        <div><h3>02. A smaller first cut</h3><p>Some group handoffs took longer than planned. A short cut gave us something we could show and refine while the film and website were still coming together.</p></div>
+        <div><h3>03. More control in the edit</h3><p>One generated opening used 1,000 credits and showed an incoming call instead of an alarm. Working in separate clips and layers meant we could change one part without rerendering the whole sequence.</p></div>
+      </div>
+      <div class="process-archive" id="archive-images">
+        <h3>From prototypes to reveal</h3>
+        <p>See how the website and short film took shape.</p>
+        <section class="process-prototype-group" aria-labelledby="website-prototypes">
+          <h4 id="website-prototypes">Website prototypes</h4>
+          <div class="process-archive-grid process-archive-grid--web" data-lantern-stop="group">
+            <figure class="reference-image process-archive-card process-archive-collage">
+              <a href="%BASE_URL%media/process/emily-website-design-collage.webp" target="_blank" rel="noopener noreferrer" aria-label="Open the website design collage at full size">
+                <img src="%BASE_URL%media/process/emily-website-design-collage.webp" alt="Emily Ryan’s hand-drawn website storyboard next to the three warm autumn palette references she selected." width="1500" height="1000" loading="lazy" decoding="async">
+              </a>
+              <figcaption>
+                <strong>Storyboard and colour studies · Emily Ryan</strong>
+                <span>Emily’s original website sketch and the three colour references she selected on 20 October.</span>
+                <a href="%BASE_URL%media/process/emily-website-storyboard.webp" target="_blank" rel="noopener noreferrer">View the original sketch</a>
+              </figcaption>
+            </figure>
+            <figure class="reference-image process-archive-card process-archive-site">
+              <a href="%BASE_URL%media/process/website-2026-11-01-original.webp" target="_blank" rel="noopener noreferrer" aria-label="Open the 1 November website screenshot at full size">
+                <img src="%BASE_URL%media/process/website-2026-11-01-original.webp" alt="The original Cave homepage with a cream title, a short introduction and a black-and-white cave photograph." width="1440" height="810" loading="lazy" decoding="async">
+              </a>
+              <figcaption><strong>Original layout · 1 November</strong><span>The first build set out the modern allegory on a static page, before the lantern or 3D entrance.</span></figcaption>
+            </figure>
+            <figure class="reference-image process-archive-card process-archive-site">
+              <a href="%BASE_URL%media/process/website-2026-11-10-first-lantern.webp" target="_blank" rel="noopener noreferrer" aria-label="Open the 10 November lantern screenshot at full size">
+                <img src="%BASE_URL%media/process/website-2026-11-10-first-lantern.webp" alt="The early Cave homepage with a small lantern lighting the title and casting shadows behind the lettering." width="1440" height="810" loading="lazy" decoding="async">
+              </a>
+              <figcaption><strong>First lantern · 10 November</strong><span>The moving lantern lit the page and cast shadows across the heading.</span></figcaption>
+            </figure>
+            <figure class="reference-image process-archive-card process-archive-site">
+              <a href="./screenshots/Title.png" target="_blank" rel="noopener noreferrer" aria-label="Open the early website title screenshot at full size">
+                <img src="./screenshots/Title.png" alt="An early version of the Cave website’s title design." loading="lazy" decoding="async">
+              </a>
+              <figcaption><strong>Early title study</strong><span>Website design by Kobie Wildermoth and Brodey Bright.</span></figcaption>
+            </figure>
+          </div>
+          <div class="process-reveal" id="reveal-pair" aria-labelledby="reveal-heading">
+            <h5 id="reveal-heading">The final reveal</h5>
+            <p>Both images share the same framing. Move the lantern and the setting changes, but the figure stays in place.</p>
+            <div class="process-archive-grid process-archive-grid--pair" data-lantern-stop="group">
+              <figure class="reference-image process-archive-card">
+                <a href="%BASE_URL%media/cave-shadows.webp" target="_blank" rel="noopener noreferrer" aria-label="Open the original cave image at full size">
+                  <img src="%BASE_URL%media/cave-shadows.webp" alt="A seated figure faces amber shadows on the cave wall." loading="lazy" decoding="async">
+                </a>
+                <figcaption><strong>The cave</strong><span>Generated with ChatGPT.</span></figcaption>
+              </figure>
+              <figure class="reference-image process-archive-card">
+                <a href="%BASE_URL%media/modern-day-cave.webp" target="_blank" rel="noopener noreferrer" aria-label="Open the modern cave image at full size">
+                  <img src="%BASE_URL%media/modern-day-cave.webp" alt="The same seated figure faces a television in a living room." loading="lazy" decoding="async">
+                </a>
+                <figcaption><strong>The modern cave</strong><span>Generated with ChatGPT.</span></figcaption>
+              </figure>
+            </div>
+          </div>
+        </section>
+        <section class="process-prototype-group" aria-labelledby="video-prototypes">
+          <h4 id="video-prototypes">Video prototypes</h4>
+          <div class="process-archive-grid process-archive-grid--pair" data-lantern-stop="group">
+            <figure class="reference-image process-archive-card process-archive-film">
+              <a href="%BASE_URL%media/process/early-film-animal-shadow.webp" target="_blank" rel="noopener noreferrer" aria-label="Open the animal shadow still at full size">
+                <img src="%BASE_URL%media/process/early-film-animal-shadow.webp" alt="A seated figure watches an animal shadow on a firelit cave wall." width="842" height="473" loading="lazy" decoding="async">
+              </a>
+              <figcaption><strong>Early opening · animal shadow</strong><span>An early frame using firelight and an animal silhouette to establish the cave.</span></figcaption>
+            </figure>
+            <figure class="reference-image process-archive-card process-archive-film">
+              <a href="%BASE_URL%media/process/early-film-everyday-shadows.webp" target="_blank" rel="noopener noreferrer" aria-label="Open the everyday shadows still at full size">
+                <img src="%BASE_URL%media/process/early-film-everyday-shadows.webp" alt="A car, bowl, toothbrush and other everyday objects appear as shadows on the cave wall." width="835" height="466" loading="lazy" decoding="async">
+              </a>
+              <figcaption><strong>Early routine · everyday shadows</strong><span>An early frame linking the cave wall to a familiar daily routine.</span></figcaption>
+            </figure>
+            <figure class="reference-image process-archive-card process-archive-film">
+              <img src="%BASE_URL%media/process/firelit-wall-test.webp" alt="Amber firelight pools on rough cave rock." width="1080" height="608" loading="lazy" decoding="async">
+              <figcaption><strong>Firelit wall test · 24 November</strong><span>An early lighting test for the short film. Generated with ChatGPT.</span></figcaption>
+            </figure>
+            <figure class="reference-image process-archive-card process-archive-workflow">
+              <img src="%BASE_URL%media/process/film-workflow.svg" alt="An illustrated editing timeline with separate layers for Runway shots and shadow overlays, the film cut in CapCut, and ElevenLabs v4 narration." loading="lazy" decoding="async">
+              <figcaption><span>Film workflow · illustrated timeline</span><span>Selected Runway shots, shadow layers and ElevenLabs v4 narration came together in the CapCut edit. Diagram, not an editor screenshot.</span></figcaption>
+            </figure>
+          </div>
+        </section>
+      </div>
+      <div class="process-team" id="team">
+        <p class="eyebrow">The group</p>
+        <h3 id="team-heading">People and roles</h3>
+        <ul class="team-list" data-lantern-stop="group">
+        <li><span>Nikos Vasilellis</span><span>Original Cave concept</span></li>
+        <li><span>Emily Ryan</span><span>Visual direction and reference research</span></li>
+        <li><span>Kobie Wildermoth</span><span>Website structure and short film prototype</span></li>
         <li><span>Brodey Bright</span><span>Assets, animation and visual design</span></li>
-      </ul>
+        </ul>
+      </div>
     </section>
   </main>
+
+  <dialog class="art-viewer" data-lenis-prevent aria-labelledby="art-viewer-title">
+    <div class="art-viewer-bar">
+      <span class="art-viewer-count" aria-live="polite"></span>
+      <button type="button" data-gallery-close autofocus>Close <span aria-hidden="true">×</span></button>
+    </div>
+    <img class="art-viewer-image" alt="">
+    <div class="art-viewer-copy">
+      <h3 id="art-viewer-title"></h3>
+      <p class="art-viewer-description"></p>
+      <p class="art-viewer-credit"></p>
+      <a class="art-viewer-source" target="_blank" rel="noopener noreferrer" hidden></a>
+    </div>
+    <div class="art-viewer-controls">
+      <button type="button" data-gallery-prev><span class="text-arrow text-arrow--left" aria-hidden="true"></span> Previous</button>
+      <button type="button" data-gallery-next>Next <span class="text-arrow text-arrow--right" aria-hidden="true"></span></button>
+    </div>
+  </dialog>
 
   <footer class="site-footer">
     <span>The Allegory of the Cave · CIM220 Project 2</span>

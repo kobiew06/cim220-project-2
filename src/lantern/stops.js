@@ -1,44 +1,52 @@
 const titleClearance = 24;
-// A new stop must be this much closer to the viewport focus to take over.
-const stopSwitchMargin = 60;
 
-export function measureLanternStops(elements, size, scroll) {
-  const modelRadius = size * 0.85;
+export function measureLanternStops(elements, size, scroll, viewportWidth) {
+  const modelRadius = size * .85;
   return elements.map((element) => {
     const isImage = element.tagName === 'IMG';
+    const isGroup = element.dataset.lanternStop === 'group';
     let rect;
-    if (isImage) {
+    if (isImage || isGroup) {
       rect = element.getBoundingClientRect();
     } else {
-      // Measure the letters, since headings can be much wider than their text.
       const range = document.createRange();
       range.selectNodeContents(element);
       rect = range.getBoundingClientRect();
     }
 
+    const inset = Math.min(56, viewportWidth * .12);
+    const center = Math.max(inset, Math.min(viewportWidth - inset, rect.left + rect.width / 2));
+    const room = Math.min(center - inset, viewportWidth - inset - center);
+    const reachX = isImage || isGroup ? rect.width * .36 : rect.width / 2 + modelRadius + titleClearance;
+    const reachY = rect.height * (isImage || isGroup ? .27 : .24);
     return {
-      x: rect.left + rect.width / 2,
+      x: center,
       y: rect.top + scroll + rect.height / 2,
-      // Keep image orbits within the photograph.
-      radiusX: isImage ? rect.width * 0.38 : rect.width / 2 + modelRadius + titleClearance,
-      radiusY: rect.height * (isImage ? 0.32 : 0.28),
+      radiusX: Math.max(0, Math.min(reachX, room)),
+      radiusY: Math.min(112, reachY),
       size,
+      eligible: rect.width > 1 && rect.height > 1,
     };
   });
 }
 
 export function findNearestStop(bounds, activeIndex, { scroll, height, mainTop, maxScroll, immediate }) {
-  const focus = scroll + height * 0.4;
+  const focus = scroll + height * .42;
   const distance = (index) => Math.abs(bounds[index].y - focus);
-  // The first and last stops may never reach the viewport focus line.
+  const valid = bounds.flatMap((spot, i) => spot.eligible !== false ? [i] : []);
+  if (!valid.length) return null;
+  const inView = (index) => bounds[index].y >= scroll + 55 && bounds[index].y <= scroll + height - 48;
+  const visible = valid.filter(inView);
+  const candidates = visible.length ? visible : valid;
   const atTop = scroll <= mainTop + 2;
   const atBottom = maxScroll > 2 && scroll >= maxScroll - 2;
-  const nearest = atTop ? 0 : atBottom ? bounds.length - 1
-    : bounds.reduce((best, _, index) => distance(index) < distance(best) ? index : best, 0);
-
-  if (activeIndex < 0 || immediate) return nearest;
-  if (nearest !== activeIndex && (atTop || atBottom || distance(nearest) + stopSwitchMargin < distance(activeIndex))) {
-    return nearest;
-  }
+  const nearest = atTop ? valid[0] : atBottom ? candidates.at(-1)
+    : candidates.reduce((best, index) => distance(index) < distance(best) ? index : best);
+  if (!valid.includes(activeIndex) || immediate) return nearest;
+  if (nearest === activeIndex) return null;
+  // Close stops need less hysteresis than distant section changes.
+  const separation = Math.abs(bounds[nearest].y - bounds[activeIndex].y);
+  const switchMargin = Math.min(47, separation * .26);
+  if (atTop || atBottom || !inView(activeIndex) || distance(nearest) + switchMargin < distance(activeIndex)) return nearest;
   return null;
 }

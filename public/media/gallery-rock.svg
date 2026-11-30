@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="590" height="410" viewBox="0 0 590 410">
+  <defs>
+    <filter id="stone" x="0" y="0" width="100%" height="100%">
+      <feTurbulence type="fractalNoise" baseFrequency=".018 .042" numOctaves="5" seed="18" stitchTiles="stitch" result="relief"/>
+      <feDiffuseLighting in="relief" lighting-color="#c4a48c" surfaceScale="7" diffuseConstant=".75">
+        <feDistantLight azimuth="224" elevation="23"/>
+      </feDiffuseLighting>
+    </filter>
+    <filter id="grain" x="0" y="0" width="100%" height="100%">
+      <feTurbulence type="fractalNoise" baseFrequency=".48" numOctaves="3" seed="7" stitchTiles="stitch"/>
+    </filter>
+  </defs>
+  <rect width="590" height="410" fill="#241c16"/>
+  <rect width="590" height="410" filter="url(#stone)" opacity=".39"/>
+  <rect width="590" height="410" filter="url(#grain)" opacity=".12" style="mix-blend-mode:soft-light"/>
+</svg>

@@ -1,0 +1,34 @@
+import filmConfig from './film.config.json';
+
+const raw = import.meta.env.VITE_CAVE_FILM_URL || filmConfig.youtubeUrl || '';
+let id = '';
+try {
+  const url = new URL(raw);
+  if (url.protocol === 'https:') {
+    if (url.hostname === 'youtu.be') {
+      id = url.pathname.split('/')[1] || '';
+    } else if (['www.youtube.com', 'youtube.com', 'm.youtube.com'].includes(url.hostname)) {
+      id = url.pathname === '/watch' ? url.searchParams.get('v') || '' : '';
+    }
+  }
+} catch { /* Without a configured URL the presentation note stays visible. */ }
+
+if (/^[a-zA-Z0-9_-]{11}$/.test(id)) {
+  const player = document.querySelector('[data-film-player]');
+  const link = document.querySelector('[data-film-link]');
+  const note = document.querySelector('[data-film-note]');
+  if (player && link && note) {
+    player.hidden = false;
+    link.href = `https://www.youtube.com/watch?v=${id}`;
+    link.hidden = false;
+    note.hidden = true;
+    const frame = document.createElement('iframe');
+    frame.src = 'https://www.youtube-nocookie.com/embed/' + id + '?playsinline=1&rel=0';
+    frame.title = 'The Cave: CIM220 short film prototype';
+    frame.loading = 'lazy';
+    frame.allow = 'encrypted-media; picture-in-picture; fullscreen';
+    frame.allowFullscreen = true;
+    frame.referrerPolicy = 'strict-origin-when-cross-origin';
+    player.append(frame);
+  }
+}

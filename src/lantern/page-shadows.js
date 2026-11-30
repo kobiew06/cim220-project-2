@@ -1,7 +1,7 @@
 // Project HTML shadows away from the lantern without changing layout.
 export function createPageShadows() {
-  const targets = [...document.querySelectorAll('main h1, main h2, main p, main li, main img')].map((element) => {
-    const type = element.tagName === 'IMG' ? 'image' : 'text';
+  const targets = [...document.querySelectorAll('main h1, main h2, main h3, main h4, main p, main li, main img, main [data-lantern-shadow]')].filter(element => !element.closest('.gallery-frames, .film-credits')).map((element) => {
+    const type = element.matches('img,[data-lantern-shadow]') ? 'image' : 'text';
     element.classList.add(`lantern-shadow-${type}`);
     return { element, type, x: 0, y: 0, halfWidth: 0, halfHeight: 0 };
   });
@@ -25,8 +25,9 @@ export function createPageShadows() {
         target.halfHeight = rect.height / 2;
       }
     },
-    update(lightX, lightY, radius) {
+    update(lightX, lightY, radius, scroll, height) {
       for (const target of targets) {
+        if (target.y + target.halfHeight < scroll - 80 || target.y - target.halfHeight > scroll + height + 80) continue;
         const dx = target.x - lightX;
         const dy = target.y - lightY;
         // Distance to the nearest edge lets large images react when the
@@ -37,11 +38,15 @@ export function createPageShadows() {
         );
         const strength = Math.max(0, 1 - distance / (radius * 1.2));
         const elevation = target.type === 'image' ? 0.16 : 0.09;
-        const x = Math.max(-65, Math.min(65, dx * elevation));
-        const y = Math.max(-65, Math.min(65, dy * elevation));
+        const x = Math.round(Math.max(-65, Math.min(65, dx * elevation)));
+        const y = Math.round(Math.max(-65, Math.min(65, dy * elevation)));
         const blur = target.type === 'image' ? 14 : 3;
-        target.element.style.setProperty('--lantern-cast-shadow',
-          `${x.toFixed(1)}px ${y.toFixed(1)}px ${blur}px rgb(0 0 0 / ${(strength * 0.85).toFixed(3)})`);
+        const alpha = Math.round(strength * 0.85 * 45) / 45;
+        const shadow = alpha ? x + 'px ' + y + 'px ' + blur + 'px rgb(0 0 0 / ' + alpha + ')' : '';
+        if (shadow === target.shadow) continue;
+        target.shadow = shadow;
+        if (shadow) target.element.style.setProperty('--lantern-cast-shadow', shadow);
+        else target.element.style.removeProperty('--lantern-cast-shadow');
       }
     },
     dispose() {
