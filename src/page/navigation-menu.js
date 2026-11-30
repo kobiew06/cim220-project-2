@@ -23,6 +23,9 @@ if (nav && toggle) {
   const closeOutside = (event) => {
     if (isOpen() && !header.contains(event.target)) setOpen(false);
   };
+  window.addEventListener('resize', () => {
+    if (isOpen() && !toggle.getClientRects().length) setOpen(false);
+  });
   document.addEventListener('pointerdown', closeOutside);
   document.addEventListener('focusin', closeOutside);
   document.addEventListener('keydown', (event) => {

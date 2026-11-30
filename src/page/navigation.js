@@ -123,7 +123,6 @@ if (nav) {
 
   const measure = () => {
     if (disposed) return;
-    if (isOpen() && !toggle.getClientRects().length) setMenuOpen(false);
     const navRect = nav.getBoundingClientRect();
     linkBounds = links.map((link) => {
       const rect = link.getBoundingClientRect();
