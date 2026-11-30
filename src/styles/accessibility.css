@@ -64,6 +64,7 @@
   will-change: auto;
   transform: none !important;
 }
+:is(.lite-mode, .static-gallery) .gallery-frames .gallery-frame:not(:first-child) { visibility: visible; }
 :is(.lite-mode, .static-gallery) .gallery-frames .frame-recess { max-height: none; }
 @media (max-width: 620px) {
   :is(.lite-mode, .static-gallery) .gallery-frames { grid-template-columns: minmax(0, 1fr); }
