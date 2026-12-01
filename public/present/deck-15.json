@@ -1,0 +1,203 @@
+{
+  "slides": [
+    {
+      "title": "The Cave",
+      "src": "./slides/01.webp",
+      "alt": "CIM220 PROJECT 2 The Cave When a routine starts to feel like the only way to live. A 59-second film prototype and an interactive website Kobie Wildermoth · Brodey Bright Emily Ryan · Nikos Vasilellis 1 December 2026 AI-generated concept frame",
+      "links": [],
+      "cue": "A 59-second film prototype and an interactive website about everyday routines."
+    },
+    {
+      "title": "Idea",
+      "src": "./slides/short-02.webp",
+      "alt": "ARTISTIC VISION Idea Plato’s cave People mistake shadows for the whole world because it is all they know. Our version An ordinary workday becomes the cave. Routines and ideas of success can feel like the only options. How we’d show it Follow one workday in the film. On the website, move a lantern to reveal a modern living room. Nikos’s starting points: Sophie’s World by Jostein Gaarder and The Matrix.",
+      "links": [],
+      "cue": "Imagine spending your whole life watching shadows. What if they’re only a small part of what’s real?"
+    },
+    {
+      "title": "Research",
+      "src": "./slides/short-03.webp",
+      "alt": "WHY ROUTINES STICK Research Stale vs fresh Cinema regulars ate about as much stale popcorn as fresh, even though they liked the stale popcorn less. The cinema cue Away from the cinema, that pattern didn’t hold. The setting helped trigger the habit. When it’s a rut A routine can become a rut when you keep doing it even after it stops serving you. Neal, Wood, Wu & Kurlander (2011)",
+      "links": [
+        {
+          "label": "Source: Neal, Wood, Wu & Kurlander (2011)",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/21859902/"
+        }
+      ],
+      "cue": "Stale popcorn → cinema cue → routine becomes a rut. Relate it to reaching for a phone when the alarm goes off."
+    },
+    {
+      "title": "Plan & roles",
+      "src": "./slides/short-04.webp",
+      "alt": "PLANNING Plan & roles Plan: a roughly three-minute film and an interactive website. The outcome was a working site and a 59-second proof of concept. Kobie · Computer Science Website structure and film edit. Brodey · Computer Science Lantern, 3D entrance and documentation draft. Emily · Graphic Design Website sketch, colour direction and a comic manuscript. Nikos · Animation Original Cave idea and philosophical framing.",
+      "links": [],
+      "cue": "Explain each contribution before showing what we actually built."
+    },
+    {
+      "title": "Website process",
+      "src": "./slides/short-05.webp",
+      "alt": "WEBSITE Website process Start with a static page Kobie built the page sections and left a hook for animation. Make light interactive Brodey built the moving lantern and 3D entrance. Dragging the lantern reveals a living room behind the cave wall. Refine the interaction Move the lantern off the video controls and keep gallery scrolling usable.",
+      "links": [],
+      "cue": "Show the jump from a static page to a site where the visitor uncovers the alternative view."
+    },
+    {
+      "title": "Accessibility",
+      "src": "./slides/short-06.webp",
+      "alt": "WEBSITE Accessibility Brighter View Makes text, controls and art easier to read. Shows both reveal images without dragging the lantern. Lite Mode Skips live lighting and the 3D entrance. The gallery stays still; the film and artwork are still available. Where to find it Both settings are available beside Present, before entering the cave.",
+      "links": [],
+      "cue": "The light and 3D set the mood, but nobody should need them to read or navigate the work."
+    },
+    {
+      "title": "Film process",
+      "src": "./slides/short-07.webp",
+      "alt": "FILM Film process Open in the cave Firelight and moving shadows set up the allegory. Follow one workday Alarm, brushing teeth, breakfast, driving, work and dinner. Keep the demo honest Kobie cut 59 seconds with available material. Emily’s comic was intended for planning but arrived after the edit, so it wasn’t used.",
+      "links": [
+        {
+          "label": "Read the working manuscript",
+          "url": "https://kobiew06.github.io/cim220-project-2/#working-manuscript"
+        }
+      ],
+      "cue": "Explain what made it into the proof of concept and what belongs to a longer cut."
+    },
+    {
+      "title": "Film tests & editing",
+      "src": "./slides/short-08.webp",
+      "alt": "FILM Film tests & editing 3,000 credits for two tests 1,000 for the cave-to-phone transition; 2,000 for moving shadows. The phone rendered as a call instead of an alarm. Fix the timing in CapCut Cut the routine from separate shots. Keep shadows, narration and sound apart so they can be timed without regenerating the footage.",
+      "links": [],
+      "cue": "The failed transition made the pipeline decision clear: generate separate pieces, then control the timing in the edit."
+    },
+    {
+      "title": "Demo",
+      "src": "./slides/short-09.webp",
+      "alt": "FILM + WEBSITE Demo 1. Watch the film Look for the shift from cave shadows to the alarm and everyday routines. 2. Move the lantern Reveal the living room behind the cave wall. The seated figure stays in place.",
+      "links": [
+        {
+          "label": "01  Play the 59-second film",
+          "url": "https://youtu.be/qPTFpc_wwLA"
+        },
+        {
+          "label": "02  Open the interactive cave",
+          "url": "https://kobiew06.github.io/cim220-project-2/"
+        }
+      ],
+      "cue": "Play the 59-second film. Then briefly show the interactive reveal. Keep the MP4 available offline."
+    },
+    {
+      "title": "Weaknesses",
+      "src": "./slides/short-10.webp",
+      "alt": "CHALLENGES & RESPONSE Weaknesses What we needed A settled script, a shot list and supporting material before starting the full film. What happened Those handoffs didn’t land in time. The site could progress; the film had less editing time and the workload became uneven. What we did Made a 59-second proof of concept with what we had. Next time: name an owner, deadline and deliverable for each handoff.",
+      "links": [],
+      "cue": "Talk about the handoff, not the person. The demo shows what we could still test."
+    },
+    {
+      "title": "Collaboration",
+      "src": "./slides/short-11.webp",
+      "alt": "DIGITAL TOOLS Collaboration Slack Shared Emily’s site sketch and colour references. Google Docs Brodey shared a draft to gather the written contributions. GitHub Kobie’s page and Brodey’s animation came together in the same repository. CapCut Kept footage, shadows, sound and narration on separate tracks so timing could be changed.",
+      "links": [],
+      "cue": "Say what each tool let the team do, not just what the tool was called."
+    },
+    {
+      "title": "Ethics",
+      "src": "./slides/short-12.webp",
+      "alt": "WEEK 10 Ethics Name the AI tools Runway for selected shots, ChatGPT for concept and reveal images, and ElevenLabs for narration. Credit and check rights Credit stock and the CC BY 4.0 cave model. Attribution does not clear the restricted brushing clip for YouTube. Keep the demo accessible Provide Brighter View, Lite Mode and an offline playback backup.",
+      "links": [
+        {
+          "label": "Week 10: The Ethics of AI Art",
+          "url": "https://mediaengagement.org/research/the-ethics-of-ai-art/"
+        },
+        {
+          "label": "Week 10: UNESCO Recommendation on AI Ethics",
+          "url": "https://www.unesco.org/en/artificial-intelligence/recommendation-ethics"
+        }
+      ],
+      "cue": "Connect the Week 10 readings to disclosure, permission and accountability for what’s actually published."
+    },
+    {
+      "title": "Reflection",
+      "src": "./slides/short-13.webp",
+      "alt": "START / STOP / CONTINUE Reflection Start Agree on a minimum demo. Give each handoff an owner, a date and a clear definition of ready. Stop Waiting for the whole plan before editing, or asking one render to do several tightly timed effects. Continue Share rough work early. Test whether someone understands the film and can use the lantern on mobile without instructions. A shared deadline wasn’t enough. We needed usable handoffs along the way.",
+      "links": [],
+      "cue": "Finish with one concrete change: share something the next person can actually use before the deadline."
+    },
+    {
+      "title": "Credits",
+      "src": "./slides/short-14.webp",
+      "alt": "TOOLS, ART & FOOTAGE Credits Production Runway (selected shots) · ElevenLabs v4, Cornelius (voice) · CapCut (edit) · ChatGPT (concept/reveal images). Website Sea Cave 3 by b_nealie (CC BY 4.0). Gallery artists and sources credited on the live site. Stock footage Pexels: Neil Hedley, Marcus Valle, Ketut Subiyanto, Erik Mclean and ArtHouse Studio. Mixkit: brushing teeth and eating fettuccine. The links below the slide list all seven stock clips and the licence caveat.",
+      "links": [
+        {
+          "label": "Sea Cave 3 · b_nealie",
+          "url": "https://sketchfab.com/3d-models/sea-cave-3-ce71dc2848984acfb11d8002a48a6043"
+        },
+        {
+          "label": "Gallery artwork credits",
+          "url": "https://kobiew06.github.io/cim220-project-2/#artwork"
+        },
+        {
+          "label": "Fireplace embers",
+          "url": "https://www.pexels.com/video/burning-woods-on-a-fireplace-for-heat-and-light-3558454/"
+        },
+        {
+          "label": "Driving",
+          "url": "https://www.pexels.com/video/a-man-is-driving-a-car-in-the-city-16653342/"
+        },
+        {
+          "label": "6:30 alarm",
+          "url": "https://www.pexels.com/video/the-sound-of-an-alarm-going-off-1551489/"
+        },
+        {
+          "label": "Typing at work",
+          "url": "https://www.pexels.com/video/person-typing-on-a-keyboard-8212370/"
+        },
+        {
+          "label": "Brushing teeth",
+          "url": "https://mixkit.co/free-stock-video/man-brushing-his-teeth-in-a-very-close-shot-36105/"
+        },
+        {
+          "label": "Eating fettuccine",
+          "url": "https://mixkit.co/free-stock-video/eating-fettuccine-2434/"
+        },
+        {
+          "label": "Pouring cereal",
+          "url": "https://www.pexels.com/video/pouring-cereals-in-a-bowl-4820889/"
+        },
+        {
+          "label": "Mixkit restricted licence terms",
+          "url": "https://mixkit.co/license/modal/videoRestricted/"
+        }
+      ],
+      "cue": "Appendix. Refer to clickable sources if asked."
+    },
+    {
+      "title": "References",
+      "src": "./slides/short-15.webp",
+      "alt": "APPENDIX References Allegory & visual reference Plato, Republic, Book VII (514a–521b). René Magritte, The Human Condition (1933). Habit research Neal, Wood, Wu & Kurlander (2011); Wood, Tam & Guerrero Witt (2005). Week 10 ethics The Ethics of AI Art (Center for Media Engagement); UNESCO Recommendation on the Ethics of Artificial Intelligence (2021).",
+      "links": [
+        {
+          "label": "Plato · Republic VII",
+          "url": "https://classics.mit.edu/Plato/republic.8.vii.html"
+        },
+        {
+          "label": "René Magritte (1933)",
+          "url": "https://www.nga.gov/artworks/70170-la-condition-humaine"
+        },
+        {
+          "label": "Neal, Wood, Wu & Kurlander (2011)",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/21859902/"
+        },
+        {
+          "label": "The Ethics of AI Art",
+          "url": "https://mediaengagement.org/research/the-ethics-of-ai-art/"
+        },
+        {
+          "label": "Wood, Tam & Guerrero Witt (2005)",
+          "url": "https://doi.org/10.1037/0022-3514.88.6.918"
+        },
+        {
+          "label": "UNESCO (2021) · AI ethics recommendation",
+          "url": "https://www.unesco.org/en/artificial-intelligence/recommendation-ethics"
+        }
+      ],
+      "cue": "Appendix. Sources are linked."
+    }
+  ]
+}
