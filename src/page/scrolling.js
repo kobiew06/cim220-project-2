@@ -1,6 +1,7 @@
 import Lenis from 'lenis';
 import 'lenis/dist/lenis.css';
 import { gsap } from 'gsap';
+import { caveSwipeSkipsReveal, caveTouchInertiaExponent } from './cave-handoff.js';
 import { caveRevealStart, caveRevealEnd, mobileLayout } from './scroll-mode.js';
 
 const enterCaveLink = document.querySelector('.cave-controls a');
@@ -16,7 +17,27 @@ const allowVirtualScroll = (gesture) => {
   if (!mobileLayout.matches || entrance.hidden) return false;
   // Use the original touch easing in the 3D tunnel. The content and
   // gallery below it still use native vertical scrolling.
-  if (lenis?.isLocked || window.scrollY < Math.ceil(entrance.offsetHeight * caveRevealEnd)) return true;
+  if (lenis?.isLocked) return true;
+  const length = entrance.offsetHeight;
+  const end = Math.ceil(length * caveRevealEnd);
+  if (window.scrollY < end) {
+    const skipped = lenis && !lenis.userData.siteNavigation &&
+      (event.type === 'touchmove' || event.type === 'touchend') &&
+      !event.target?.closest?.('[data-lenis-prevent], [data-lenis-prevent-touch]') &&
+      caveSwipeSkipsReveal({
+        scroll: window.scrollY, target: lenis.targetScroll, deltaY: gesture.deltaY,
+        velocity: lenis.velocity, isRelease: event.type === 'touchend', length,
+      });
+    if (skipped) {
+      // Take over before a single swipe can jump past the entire title
+      // transition. Zeroing the gesture keeps Lenis's touch state in sync.
+      if (event.cancelable) event.preventDefault();
+      gesture.deltaX = 0;
+      gesture.deltaY = 0;
+      completeCaveReveal(end);
+    }
+    return true;
+  }
   if (event.type !== 'touchend') return false;
   // Clear Lenis's touch state, without applying momentum to the page.
   gesture.deltaX = 0;
@@ -32,7 +53,7 @@ const configure = () => {
     virtualScroll: allowVirtualScroll,
     syncTouch: mobileLayout.matches,
     syncTouchLerp: 0.13,
-    touchInertiaExponent: 1.25,
+    touchInertiaExponent: caveTouchInertiaExponent,
     anchors: true,
     autoRaf: false,
     respectReducedMotion: false,
@@ -103,9 +124,13 @@ const finishCaveReveal = () => {
   const length = entrance.offsetHeight;
   const end = Math.ceil(length * caveRevealEnd);
   if (current <= length * caveRevealStart || current >= end) return;
+  completeCaveReveal(end);
+};
+function completeCaveReveal(end) {
+  if (lenis.isLocked) return;
   lenis.resize();
   scrollTo(end, { duration: caveRevealDuration, lock: true });
-};
+}
 window.addEventListener('scroll', finishCaveReveal, { passive: true });
 
 // Update scrolling before the camera and lantern render on each frame.

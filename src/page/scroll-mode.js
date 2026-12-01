@@ -1,6 +1,5 @@
 export const mobileLayout = window.matchMedia('(max-width: 767px), (hover: none), (pointer: coarse)');
-export const caveRevealStart = 0.56;
-export const caveRevealEnd = 0.88;
+export { caveRevealStart, caveRevealEnd } from './cave-handoff.js';
 
 // An overscanned document-anchored canvas moves with the page
 // between JS frames. Clamp its extent so it never adds extra page scroll height.
