@@ -12,7 +12,7 @@ const links = find('slide-links');
 let deck = [];
 let current = 0;
 let turn = 0;
-const manifestURL = new URL('./deck.json?edition=24c', import.meta.url);
+const manifestURL = new URL('./deck.json?edition=24d', import.meta.url);
 const siteDir = new URL('../', manifestURL);
 const imageCache = new Map();
 
