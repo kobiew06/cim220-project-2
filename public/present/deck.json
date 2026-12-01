@@ -8,8 +8,8 @@
     },
     {
       "title": "From the allegory to a working prototype",
-      "src": "./slides/02.webp",
-      "alt": "OVERVIEW From the allegory to a working prototype 01  See the idea Explain Plato’s cave, why we made it a workday, and what the film and website each do. 02  Follow the process Follow three stages: planning the concept, building the website, and producing the 59-second video. 03  Reflect on the work Explain who did what, the tools we used, what we owe our sources and what we’d do differently.",
+      "src": "./slides/02-speaking.webp",
+      "alt": "OVERVIEW From the allegory to a working prototype 01  See the idea Plato’s cave → an ordinary workday. One idea, told through a film and a website. 02  Follow the process Three stages: plan the concept, build the site, cut the 59-second film. 03  Reflect on the work Who did what, what we borrowed, and what we’d change next time.",
       "links": []
     },
     {
@@ -26,8 +26,8 @@
     },
     {
       "title": "When a routine turns into a rut",
-      "src": "./slides/05.webp",
-      "alt": "PSYCHOLOGY BEHIND THE PROJECT When a routine turns into a rut The experiment Regular cinema popcorn eaters ate about as much stale popcorn as fresh popcorn in the cinema. What changed Outside the familiar cinema setting, the habit pattern did not hold. The setting was part of the cue. Our adaptation The alarm, car and keyboard are familiar cues. The film makes them strange; the lantern gives you time to notice them. Source: Neal, Wood, Wu & Kurlander (2011)",
+      "src": "./slides/05-speaking.webp",
+      "alt": "PSYCHOLOGY BEHIND THE PROJECT When a routine turns into a rut Stale vs fresh Regular popcorn eaters ate about as much stale as fresh at the cinema, even though they liked the stale popcorn less. The cinema cue Away from the cinema, that pattern didn’t hold. The place helped trigger the habit. When it’s a rut A routine becomes a rut when you keep doing it even after it stops serving you. Source: Neal, Wood, Wu & Kurlander (2011)",
       "links": [
         {
           "label": "Source: Neal, Wood, Wu & Kurlander (2011)",
@@ -64,8 +64,8 @@
     },
     {
       "title": "When handoffs slipped, the film stalled",
-      "src": "./slides/09.webp",
-      "alt": "PART 1 · WHAT WENT WRONG IN THE TEAM When handoffs slipped, the film stalled What broke The website could move ahead, but the film was still waiting on a settled script and shot list. What it cost The requested production materials didn’t arrive in time. Editing time shrank and the workload piled up unevenly. How we responded Make a 59-second proof of concept with the material available. It showed the idea without claiming to be the full film.",
+      "src": "./slides/09-speaking.webp",
+      "alt": "PART 1 · WHAT WENT WRONG IN THE TEAM When handoffs slipped, the film stalled What broke The site could move ahead. The film still needed a settled script and shot list. What it cost Late materials meant less time to edit and an uneven workload. How we responded We cut a 59-second proof of concept with what we had, rather than claiming it was the finished film.",
       "links": []
     },
     {
