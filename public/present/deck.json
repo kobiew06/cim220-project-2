@@ -88,9 +88,14 @@
     },
     {
       "title": "From the script to a 59-second cut",
-      "src": "./slides/12.webp",
-      "alt": "PART 3 · VIDEO From the script to a 59-second cut We kept the visual link between cave shadows and everyday routines, even when the planned transition did not render well. 01 · OPENING 02 · ROUTINE 03 · EDIT Establish the cave Bring the cave into our day Bring the layers together Firelight, narration and moving silhouettes set up the idea that shadows can look like the whole world. An alarm leads into brushing teeth, breakfast, driving, typing and dinner. Stock inserts make the routine recognisable. Kobie assembled selected Runway footage, stock inserts and animated shadow layers in CapCut, with ElevenLabs narration. The requested materials didn’t arrive in time for the planned film. This 59-second proof of concept tests its core idea.",
-      "links": []
+      "src": "./slides/12-manuscript.webp",
+      "alt": "PART 3 · VIDEO From the script to a 59-second cut We kept the visual link between cave shadows and everyday routines, even when the planned transition did not render well. 01 · OPENING 02 · ROUTINE 03 · EDIT Establish the cave Bring the cave into our day Bring the layers together Firelight, narration and moving silhouettes set up the idea that shadows can look like the whole world. An alarm leads into brushing teeth, breakfast, driving, typing and dinner. Stock inserts make the routine recognisable. Kobie assembled selected Runway footage, stock inserts and animated shadow layers in CapCut, with ElevenLabs narration. The comic manuscript was meant to guide planning. It reached Kobie after he’d edited the 59-second demo, so it wasn’t used in the cut.",
+      "links": [
+        {
+          "label": "Read the working manuscript",
+          "url": "https://kobiew06.github.io/cim220-project-2/#working-manuscript"
+        }
+      ]
     },
     {
       "title": "Two shots used 3,000 credits",
