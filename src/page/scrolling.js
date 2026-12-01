@@ -1,18 +1,27 @@
 import Lenis from 'lenis';
 import 'lenis/dist/lenis.css';
 import { gsap } from 'gsap';
-import { caveSwipeSkipsReveal, caveTouchInertiaExponent } from './cave-handoff.js';
+import { caveSwipeSkipsReveal, caveTouchInertiaExponent, desktopWheelStartsCave } from './cave-handoff.js';
 import { caveRevealStart, caveRevealEnd, mobileLayout } from './scroll-mode.js';
 
 const enterCaveLink = document.querySelector('.cave-controls a');
 const entrance = document.querySelector('.cave-entrance');
 const project = document.querySelector('#project');
 const header = document.querySelector('.site-header');
+const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 
 let lenis;
+let desktopEntranceStarted = false;
 const allowVirtualScroll = (gesture) => {
   const { event } = gesture;
   if (document.documentElement.classList.contains('is-loading')) return false;
+  if (event.type === 'wheel' &&
+    desktopWheelStartsCave(gesture.deltaX, gesture.deltaY, event.ctrlKey) &&
+    !event.target?.closest?.('[data-lenis-prevent], [data-lenis-prevent-wheel]') &&
+    startDesktopEntrance()) {
+    if (event.cancelable) event.preventDefault();
+    return false;
+  }
   if (!event.type.startsWith('touch')) return true;
   if (!mobileLayout.matches || entrance.hidden) return false;
   // Use the original touch easing in the 3D tunnel. The content and
@@ -89,13 +98,35 @@ const enterCave = (event) => {
   // Lenis also handles anchor clicks at window level.
   event.stopPropagation();
   if (lenis.isLocked) return;
+  travelToTitle();
+};
+enterCaveLink.addEventListener('click', enterCave);
+
+function travelToTitle() {
   scrollTo(project, {
     duration: caveTravelDuration,
     lock: true,
     onComplete: () => project.querySelector('h1').focus({ preventScroll: true }),
   });
+}
+
+function startDesktopEntrance() {
+  if (desktopEntranceStarted || mobileLayout.matches || reducedMotion.matches ||
+      entrance.hidden || document.documentElement.classList.contains('is-loading') ||
+      !lenis || lenis.isLocked || lenis.userData.siteNavigation ||
+      window.scrollY >= Math.ceil(entrance.offsetHeight * caveRevealEnd)) return false;
+  desktopEntranceStarted = true;
+  travelToTitle();
+  return true;
+}
+
+const startEntranceWithKey = (event) => {
+  if (event.defaultPrevented || event.altKey || event.ctrlKey || event.metaKey || event.shiftKey ||
+      !['ArrowDown', 'PageDown', ' '].includes(event.key) ||
+      event.target?.closest?.('a,button,input,textarea,select,summary,[contenteditable]')) return;
+  if (startDesktopEntrance()) event.preventDefault();
 };
-enterCaveLink.addEventListener('click', enterCave);
+window.addEventListener('keydown', startEntranceWithKey);
 
 function scrollTo(target, { duration, lock = false, onComplete } = {}) {
   lenis.scrollTo(target, {
@@ -144,6 +175,7 @@ if (import.meta.hot) {
     header.removeEventListener('click', navigateToSection);
     enterCaveLink.removeEventListener('click', enterCave);
     window.removeEventListener('scroll', finishCaveReveal);
+    window.removeEventListener('keydown', startEntranceWithKey);
     lenis.destroy();
   });
 }

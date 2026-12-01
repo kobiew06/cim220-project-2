@@ -9,3 +9,7 @@ export function caveSwipeSkipsReveal({ scroll, target, deltaY, velocity, isRelea
   const distance = isRelease ? Math.abs(velocity) ** caveTouchInertiaExponent : deltaY;
   return scroll < end && Math.max(scroll, target) + distance >= end;
 }
+
+export function desktopWheelStartsCave(deltaX, deltaY, zoom = false) {
+  return !zoom && deltaY > 0 && deltaY > Math.abs(deltaX);
+}
