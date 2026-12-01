@@ -42,7 +42,7 @@ export function startLanternExperience() {
   const pageLight = document.createElement('div');
   pageLight.className = 'lantern-page-light';
   pageLight.setAttribute('aria-hidden', 'true');
-  pageLight.style.setProperty('--page-darkness', pageDarkness);
+  pageLight.style.setProperty('--page-darkness', mobileLayout.matches ? .62 : pageDarkness);
   document.body.append(pageLight);
   const pageShadows = createPageShadows();
   const galleryReveal = createGalleryReveal();
@@ -75,7 +75,6 @@ export function startLanternExperience() {
   // Higher stiffness follows faster; lower damping adds more bounce.
   const dragSpring = createDragSpring(1500, 65);
   let springTime = performance.now();
-  let lastPaint = 0;
   let paintedLightX, paintedLightY, paintedLightRadius, paintedStrength;
   let nextShadowPaint = 0;
   let dragTarget;
@@ -170,19 +169,20 @@ export function startLanternExperience() {
     const y = THREE.MathUtils.lerp(THREE.MathUtils.lerp(orbitY, hoverY, hintHover.blend), dragPosition.y + scroll, dragPosition.blend);
     const screenY = y - scroll;
     dragControl?.update(x, screenY, size, Boolean(lanternModel), documentAnchored ? scroll : null);
-    const strength = Math.round(handoff * 100) / 100;
+    const fullMobile = mobileLayout.matches;
+    const strength = fullMobile ? handoff : Math.round(handoff * 100) / 100;
     if (strength !== paintedStrength) {
       paintedStrength = strength;
       pageLight.style.setProperty('--page-light-strength', strength);
     }
     if (entrance) caveEntrance.render(entrance.progress, x, screenY);
-    stage.updateLighting({ x, y, width, renderHeight, origin, size, phase: orbit.phase });
+    const flicker = stage.updateLighting({ x, y, width, renderHeight, origin, size, phase: orbit.phase });
     if (lanternModel) updateLanternFire(lanternModel, gsap.ticker.time, size);
     const effectiveRadius = Math.min(lanternLightRadius, width * .9);
-    const lightX = Math.round(x / 2) * 2;
-    const lightY = Math.round((y - origin + size * .15) / 2) * 2;
-    // The ember still flickers in WebGL. Keep the full-page CSS gradient
-    // static when it hasn't actually moved by a visible amount.
+    const beamY = y - origin + size * .15;
+    const lightX = fullMobile ? x : Math.round(x / 2) * 2;
+    const lightY = fullMobile ? beamY : Math.round(beamY / 2) * 2;
+    const paintedRadius = fullMobile ? effectiveRadius * (.99 + flicker * .01) : effectiveRadius;
     if (lightX !== paintedLightX) {
       paintedLightX = lightX;
       pageLight.style.setProperty('--light-x', lightX + 'px');
@@ -191,12 +191,12 @@ export function startLanternExperience() {
       paintedLightY = lightY;
       pageLight.style.setProperty('--light-y', lightY + 'px');
     }
-    if (effectiveRadius !== paintedLightRadius) {
-      paintedLightRadius = effectiveRadius;
-      pageLight.style.setProperty('--light-radius', effectiveRadius + 'px');
+    if (paintedRadius !== paintedLightRadius) {
+      paintedLightRadius = paintedRadius;
+      pageLight.style.setProperty('--light-radius', paintedRadius + 'px');
     }
-    if (now >= nextShadowPaint) {
-      nextShadowPaint = now + (mobileLayout.matches ? 64 : 30);
+    if (fullMobile || now >= nextShadowPaint) {
+      nextShadowPaint = now + 30;
       pageShadows.update(lightX, y + size * .15, effectiveRadius, scroll, height);
     }
     galleryReveal.update(x, y + size * .15, effectiveRadius, Boolean(lanternModel));
@@ -255,7 +255,8 @@ export function startLanternExperience() {
     mainTop = document.querySelector('main').getBoundingClientRect().top + window.scrollY;
     pageHeight = document.querySelector('.site-footer').getBoundingClientRect().bottom + window.scrollY;
     renderHeight = 0;
-    stage.setWidth(width, Math.min(window.devicePixelRatio, mobileLayout.matches ? .76 : 1.25));
+    pageLight.style.setProperty('--page-darkness', mobileLayout.matches ? .62 : pageDarkness);
+    stage.setWidth(width, Math.min(window.devicePixelRatio, 1.25));
     const previousBounds = bounds;
     bounds = measureLanternStops(stops, Math.min(lanternSize, width * 0.12), window.scrollY, width);
     if (firstImageIndex >= 0) {
@@ -309,7 +310,7 @@ export function startLanternExperience() {
       });
     },
   });
-  const lanternLoaded = loadLantern(mobileLayout.matches).then((model) => {
+  const lanternLoaded = loadLantern().then((model) => {
     if (disposed) disposeLantern(model);
     else {
       stage.lantern.add(model);
@@ -322,15 +323,7 @@ export function startLanternExperience() {
   const rotation = gsap.to(orbit, {
     phase: Math.PI * 2, duration: orbitDuration, repeat: -1, ease: 'none',
   });
-  const paint = () => {
-    const now = performance.now();
-    // The page and native gestures still run at the browser's refresh rate.
-    // Only the mobile visual repaint is capped when the lantern isn't held.
-    if (mobileLayout.matches && !dragging && now - lastPaint < 28) return;
-    lastPaint = now;
-    render();
-  };
-  gsap.ticker.add(paint);
+  gsap.ticker.add(render);
   const resizeObserver = new ResizeObserver(measure);
   resizeObserver.observe(document.querySelector('main'));
   if (filmPlayer) resizeObserver.observe(filmPlayer);
@@ -354,7 +347,7 @@ export function startLanternExperience() {
     caveEntrance.dispose();
     introHeading.style.removeProperty('--cave-title-origin');
     rotation.kill();
-    gsap.ticker.remove(paint);
+    gsap.ticker.remove(render);
     if (scrollFrame !== undefined) cancelAnimationFrame(scrollFrame);
     resizeObserver.disconnect();
     window.removeEventListener('scroll', onScroll);

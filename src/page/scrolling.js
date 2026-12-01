@@ -14,14 +14,14 @@ const allowVirtualScroll = (gesture) => {
   if (document.documentElement.classList.contains('is-loading')) return false;
   if (!event.type.startsWith('touch')) return true;
   if (!mobileLayout.matches || entrance.hidden) return false;
-  // Keep Lenis's touch lifecycle intact, but do not fling past the tunnel.
-  if (event.type === 'touchend') {
-    gesture.deltaX = 0;
-    gesture.deltaY = 0;
-    return true;
-  }
-  // Leave touch gestures native below the cave, including the gallery.
-  return lenis?.isLocked || window.scrollY < Math.ceil(entrance.offsetHeight * caveRevealEnd);
+  // Use the original touch easing in the 3D tunnel. The content and
+  // gallery below it still use native vertical scrolling.
+  if (lenis?.isLocked || window.scrollY < Math.ceil(entrance.offsetHeight * caveRevealEnd)) return true;
+  if (event.type !== 'touchend') return false;
+  // Clear Lenis's touch state, without applying momentum to the page.
+  gesture.deltaX = 0;
+  gesture.deltaY = 0;
+  return true;
 };
 const configure = () => {
   lenis?.destroy();
@@ -31,6 +31,8 @@ const configure = () => {
     smoothWheel: false,
     virtualScroll: allowVirtualScroll,
     syncTouch: mobileLayout.matches,
+    syncTouchLerp: 0.13,
+    touchInertiaExponent: 1.25,
     anchors: true,
     autoRaf: false,
     respectReducedMotion: false,

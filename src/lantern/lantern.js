@@ -1,7 +1,7 @@
 import * as THREE from 'three';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 
-export async function loadLantern(lean = false) {
+export async function loadLantern() {
   const url = new URL('../assets/lantern.glb', import.meta.url).href;
   const gltf = await new GLTFLoader().loadAsync(url);
   const model = gltf.scene;
@@ -19,7 +19,7 @@ export async function loadLantern(lean = false) {
     if (!object.isMesh) return;
     const materials = Array.isArray(object.material) ? object.material : [object.material];
     object.castShadow = !materials.some((material) => material.name === 'glass' || material.name === 'light');
-    object.receiveShadow = !lean;
+    object.receiveShadow = true;
     for (const material of materials) {
       if (material.name === 'glass') {
         // Transmission refracts the 3D flame and frame; the HTML remains a
@@ -29,16 +29,14 @@ export async function loadLantern(lean = false) {
         material.metalnessMap = null;
         material.roughness = 0.07;
         material.roughnessMap = null;
-        // Phones use clear tinted glass without a second, fullscreen
-        // refraction render. The glass, reflections and flame stay visible.
-        material.transmission = lean ? 0 : 0.92;
+        material.transmission = 0.92;
         material.thickness = 0.08;
         material.ior = 1.46;
         material.clearcoat = 1;
         material.clearcoatRoughness = 0.06;
         material.envMapIntensity = 1.3;
         material.transparent = true;
-        material.opacity = lean ? .22 : 1;
+        material.opacity = 1;
         material.depthWrite = false;
         material.side = THREE.FrontSide;
       }
