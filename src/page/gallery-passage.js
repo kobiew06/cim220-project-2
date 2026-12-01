@@ -25,7 +25,6 @@ export function initializeGalleryPassage() {
   let targetIndex = null;
   let geometry;
   let glide = 55;
-  let compact = false;
   let visible = false;
   let playing = !preference.matches;
   let lanternPosition = null;
@@ -61,7 +60,6 @@ export function initializeGalleryPassage() {
     const width = passage.clientWidth;
     const anchor = Math.max(0, center);
     const offset = geometry ? loopOffset(geometry.centers[anchor], phase, geometry.period) : 0;
-    compact = width < 720;
     glide = Math.min(72, Math.max(35, width * .052));
     geometry = galleryGeometry(widths, width);
     phase = geometry.centers[anchor] - offset;
@@ -89,12 +87,6 @@ export function initializeGalleryPassage() {
     if (!shouldRun()) { lastTime = null; return; }
     const elapsed = lastTime === null ? 0 : Math.min(.05, (now - lastTime) / 1000);
     lastTime = now;
-    // Keep WebGL and page input responsive on high-refresh phones.
-    if (elapsed && elapsed < .026 && compact) {
-      lastTime -= elapsed * 1000;
-      sync();
-      return;
-    }
     if (lanternPosition !== null) {
       phase += elapsed * glide * lanternLoopVelocity(lanternPosition);
     } else if (target !== null) {

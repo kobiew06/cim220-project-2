@@ -1,5 +1,5 @@
 import { getGalleryOffset } from '../page/gallery-passage.js';
-import { galleryReadPoint } from './gallery-focus.js';
+import { galleryReadPoint, galleryArtworkLight } from './gallery-focus.js';
 
 // Angles and placement belong to the wall. Only the beam coordinates change.
 export function createGalleryReveal() {
@@ -8,7 +8,7 @@ export function createGalleryReveal() {
   const help = wall?.querySelector('[data-beam-help]');
   const toggle = wall?.querySelector('[data-gallery-show-all]');
   const frames = [...(wall?.querySelectorAll('.frame-recess') ?? [])]
-    .map((frame) => ({ frame, figure: frame.closest('.gallery-frame'), img: frame.querySelector('img'), lit: false }));
+    .map((frame) => ({ frame, figure: frame.closest('.gallery-frame'), img: frame.querySelector('img'), opacity: null }));
   let enabled = false;
   let track;
   const setEnabled = (active) => {
@@ -32,18 +32,9 @@ export function createGalleryReveal() {
     getFocus(scroll, height) {
       const y = galleryReadPoint(track, scroll, height);
       if (y === null) return null;
-      const center = track.left + track.width / 2;
-      let weightedX = 0;
-      let sum = 0;
-      for (const frame of frames) {
-        const x = frame.left + getGalleryOffset(frame.figure) + frame.width / 2;
-        const distance = Math.abs(x - center);
-        if (!Number.isFinite(x) || distance > track.width * .56) continue;
-        const weight = 1 / Math.max(30, distance);
-        weightedX += x * weight;
-        sum += weight;
-      }
-      return { x: sum ? weightedX / sum : center, y };
+      // Follow the wall, not the artwork. The frames glide underneath this
+      // stable light; a frame looping back never moves the lantern itself.
+      return { x: track.left + track.width / 2, y, swayX: Math.min(36, track.width * .06), swayY: 12 };
     },
     getHeldPosition(x, documentY) {
       if (!track || documentY < track.top || documentY > track.bottom) return null;
@@ -57,23 +48,16 @@ export function createGalleryReveal() {
         const px = x - entry.left - getGalleryOffset(entry.figure);
         const py = docY - entry.top;
         const distance = Math.hypot(Math.max(0, -px, px - entry.width), Math.max(0, -py, py - entry.height));
-        const lit = distance < radius;
-        if (lit !== entry.lit) {
-          entry.lit = lit;
-          entry.frame.classList.toggle('frame-in-light', lit);
+        const opacity = galleryArtworkLight(distance, radius);
+        if (entry.opacity !== opacity) {
+          entry.opacity = opacity;
+          entry.img.style.setProperty('--gallery-art-opacity', opacity);
         }
-        if (!lit) continue;
-        entry.frame.style.setProperty('--frame-light-radius', radius.toFixed(1) + 'px');
-        entry.frame.style.setProperty('--frame-light-x', px.toFixed(1) + 'px');
-        entry.frame.style.setProperty('--frame-light-y', py.toFixed(1) + 'px');
       }
     },
     dispose() {
       setEnabled(false);
-      for (const { frame } of frames) {
-        frame.classList.remove('frame-in-light');
-        for (const prop of ['--frame-light-radius', '--frame-light-x', '--frame-light-y']) frame.style.removeProperty(prop);
-      }
+      for (const { img } of frames) img.style.removeProperty('--gallery-art-opacity');
     },
   };
 }

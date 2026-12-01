@@ -5,7 +5,7 @@ import { gsap } from 'gsap';
 import { loadLantern, disposeLantern, updateLanternFire } from './lantern.js';
 import { createPageShadows } from './page-shadows.js';
 import { createGalleryReveal } from './gallery-reveal.js';
-import { edgeVelocity } from './edge-scroll.js';
+import { lanternScrollIntent } from './edge-scroll.js';
 import { nudgeLanternScroll } from '../page/scrolling.js';
 import { createImageReveals } from './image-reveal.js';
 import { createLanternDrag } from './lantern-drag.js';
@@ -86,10 +86,10 @@ export function startLanternExperience() {
   let edgeRemainder = 0;
 
   function scrollAtEdge(now, elapsed) {
-    const held = dragging && dragTarget
-      ? galleryReveal.getHeldPosition(dragTarget.x, dragTarget.y + window.scrollY) : null;
-    setGalleryLantern(held);
-    const velocity = dragging && dragTarget && held === null ? edgeVelocity(dragTarget.y, window.innerHeight) : 0;
+    const point = dragging ? dragTarget : null;
+    const held = point ? galleryReveal.getHeldPosition(point.x, point.y + window.scrollY) : null;
+    const { velocity, galleryPosition } = lanternScrollIntent(point, window.innerHeight, held);
+    setGalleryLantern(galleryPosition);
     const direction = velocity ? String(Math.sign(velocity)) : '';
     if (direction !== edgeDirection) {
       edgeDirection = direction;

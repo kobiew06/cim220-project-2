@@ -47,10 +47,10 @@
 .frame-image-slot { position: relative; display: block; width: 100%; height: 100%; background: #100d0b; overflow: hidden; }
 .gallery-prototype .frame-recess img { object-fit: contain; }
 .beam-enabled:not(.show-gallery-all) .frame-recess img {
-  mask-image: radial-gradient(circle var(--frame-light-radius, 160px) at var(--frame-light-x, -500px) var(--frame-light-y, -500px), #000 27%, #000d 52%, transparent 100%);
+  opacity: var(--gallery-art-opacity, .5625);
+  transition: opacity 100ms linear;
 }
-.beam-enabled:not(.show-gallery-all) .frame-recess:not(.frame-in-light) img { visibility: hidden; }
-.beam-enabled:not(.show-gallery-all) .frame-recess:focus-within img { visibility: visible; mask-image: none; }
+.beam-enabled:not(.show-gallery-all) .frame-recess:focus-within img { opacity: 1; }
 .gallery-frame figcaption { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 9px; padding: 11px 0 13px; min-width: 0; }
 .frame-id { color: #f8bd79; font: 600 .78rem 'Space Grotesk', Arial, sans-serif; align-self: start; padding-top: 2px; }
 .frame-label { display: grid; gap: 2px; color: #eddcc5; }
@@ -168,17 +168,6 @@
 .gallery-fine-art .frame-recess { aspect-ratio: auto; max-height: none; }
 .gallery-fine-art .frame-image-slot { height: auto; aspect-ratio: var(--art-ratio, 1.5); }
 .gallery-fine-art .frame-recess img { object-fit: contain; }
-/* The beam adds light instead of turning an image on or off. */
-.beam-enabled:not(.show-gallery-all) .gallery-fine-art .frame-recess img {
-  visibility: visible;
-  opacity: 1;
-  mask-image: radial-gradient(circle var(--frame-light-radius, 160px) at var(--frame-light-x, -500px) var(--frame-light-y, -500px), #000 12%, #000e 34%, #000a 68%, #0009 100%);
-}
-.beam-enabled:not(.show-gallery-all) .gallery-fine-art .frame-recess:not(.frame-in-light) img {
-  visibility: visible;
-  opacity: .56;
-  mask-image: none;
-}
 @media (max-width: 680px) {
   .gallery-frames { --picture-height: min(44svh, 340px); }
   .gallery-frames .gallery-fine-art { min-width: min(190px, 72vw); }

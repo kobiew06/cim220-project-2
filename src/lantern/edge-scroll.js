@@ -8,3 +8,11 @@ export function edgeVelocity(y, height) {
   const down = Math.max(0, Math.min(1, (y - height + zone) / (zone - bottomInset)));
   return 720 * (down ** 1.7 - up ** 1.7);
 }
+
+export function lanternScrollIntent(point, height, galleryPosition) {
+  if (!point) return { velocity: 0, galleryPosition: null };
+  const velocity = edgeVelocity(point.y, height);
+  // Reserve the vertical edges for page travel, even over the gallery. Run
+  // the normal gallery glide instead of steering it sideways during travel.
+  return { velocity, galleryPosition: velocity ? null : galleryPosition };
+}
