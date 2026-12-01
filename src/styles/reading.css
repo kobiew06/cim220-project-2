@@ -266,3 +266,11 @@ h2 { white-space: normal; }
 .text-arrow--right { transform: rotate(45deg); }
 .text-arrow--down { transform: rotate(135deg); }
 .text-arrow--left { transform: rotate(225deg); }
+
+.film-manuscript > p { color: var(--reading-secondary); max-width: 65ch; }
+.film-manuscript .manuscript-credit { font-size: .9rem; }
+.film-manuscript h3 { margin: 1.2em 0 .35em; color: var(--reading-text); font-size: 1.05rem; }
+.film-manuscript ol { max-width: 65ch; margin: 0; padding-inline-start: 2em; color: var(--reading-text); }
+.film-manuscript li { padding: .35rem 0 .35rem .3rem; }
+.film-manuscript li::marker, .manuscript-line { color: var(--reading-secondary); }
+.manuscript-line { display: block; }
