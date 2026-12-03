@@ -394,3 +394,75 @@ main > :is(#film, #psychology, #artwork, #process) > .section-heading {
 }
 .research-answer p { margin: 0 0 .55rem; max-width: 60ch; }
 .research-answer a { color: #ffd295; text-underline-offset: .23em; }
+
+/* One editorial spread and one optional reading drawer. */
+#psychology .section-heading { margin-bottom: clamp(1.85rem, 5vw, 3.7rem); }
+.psych-feature {
+  display: grid;
+  grid-template-columns: minmax(0, 1.18fr) minmax(0, .82fr);
+  align-items: stretch;
+  gap: clamp(1.45rem, 5vw, 4.2rem);
+  padding-block: clamp(1.1rem, 3vw, 2.2rem);
+  border-block: 1px solid #b69a6475;
+}
+.psych-story { margin: 0; max-width: 62ch; align-self: center; }
+.psych-story .eyebrow, .psych-question .eyebrow { margin: 0 0 .6rem; color: #ffcc89; }
+.psych-story h3 { margin: 0 0 .75rem; color: #f8e8cc; font: 600 clamp(1.48rem, 3vw, 2.05rem)/1.15 'Space Grotesk', Arial, sans-serif; }
+.psych-story p:not(.eyebrow) { margin: .75rem 0 0; }
+.psych-question {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-width: 0;
+  padding: clamp(1rem, 4vw, 2.4rem);
+  border: 1px solid #c89a536c;
+  border-left: 2px solid #d3a467;
+  background:
+    linear-gradient(125deg, #281d12c9, #201914 68%),
+    repeating-linear-gradient(125deg, #ce93493b 0 2px, #67462072 2px 27px, #211b15 27px 43px);
+  box-shadow: inset 0 0 40px #1d150e75;
+}
+.psych-question-line {
+  max-width: 12ch;
+  margin: 0 0 .8rem;
+  color: #fff1d5;
+  font: 600 clamp(1.95rem, 4.4vw, 3.9rem)/.99 'Space Grotesk', Arial, sans-serif;
+  letter-spacing: -.055em;
+  text-wrap: balance;
+}
+.psych-question-note { max-width: 33ch; margin: 0; color: #f0d6b3; line-height: 1.55; }
+#psychology-references.psych-research {
+  margin: clamp(1.3rem, 3vw, 2rem) 0 0;
+  padding: 0;
+  border: 1px solid #a791666e;
+  background: #222119;
+  color: var(--reading-text);
+  scroll-margin-top: 88px;
+}
+.psych-research > summary {
+  display: grid;
+  grid-template-columns: minmax(0,1fr) auto 1.1rem;
+  align-items: center;
+  gap: clamp(.55rem, 2vw, 1.25rem);
+  padding: .85rem clamp(.85rem, 3vw, 1.5rem);
+  cursor: pointer;
+  list-style: none;
+}
+.psych-research > summary::-webkit-details-marker { display: none; }
+.psych-research > summary::marker { content: ""; }
+.psych-research > summary:hover, .psych-research > summary:focus-visible { background: #a5834926; }
+.psych-research > summary:focus-visible { outline-offset: -2px; }
+.psych-research-label { display: grid; gap: .1rem; }
+.psych-research-label .eyebrow { margin: 0; }
+.psych-research-title { color: #fbe9c9; font: 600 clamp(1.05rem, 3vw, 1.42rem)/1.2 'Space Grotesk', Arial, sans-serif; }
+.psych-research-count { color: #f3cea0; font-size: .83rem; white-space: nowrap; }
+.psych-research[open] > summary .research-toggle::after { display: none; }
+.psych-research-note { margin: .35rem clamp(.85rem, 3vw, 1.5rem) .95rem; color: var(--reading-secondary); line-height: 1.55; }
+.psych-research .research-index { max-width: none; }
+.psych-research .research-index details:last-child { border-bottom: 0; }
+.brighter-view .psych-research { background: #303127; }
+@media (max-width: 680px) {
+  .psych-feature { grid-template-columns: 1fr; }
+  .psych-question { padding: 1.1rem 1.2rem; }
+  .psych-question-line { max-width: 15ch; }
+}
