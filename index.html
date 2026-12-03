@@ -22,6 +22,19 @@
   <script>
     (() => {
       const page = document.documentElement;
+      // A refresh starts a fresh cave visit; a shared section link still opens its section.
+      if (performance.getEntriesByType('navigation')[0]?.type === 'reload') {
+        const restoration = history.scrollRestoration;
+        history.scrollRestoration = 'manual';
+        if (location.hash) history.replaceState(history.state, '', location.pathname + location.search);
+        // The browser can resolve the old fragment as the page is parsed.
+        document.addEventListener('DOMContentLoaded', () => {
+          window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
+        }, { once: true });
+        window.addEventListener('pageshow', () => {
+          requestAnimationFrame(() => { history.scrollRestoration = restoration; });
+        }, { once: true });
+      }
       const readMode = (key, fallback) => {
         try {
           const value = localStorage.getItem('cim220-' + key);
@@ -379,13 +392,23 @@
         </div>
       </div>
       <p class="frame-photo-credit">Custom gallery frames inspired by <a href="https://unsplash.com/photos/a-gold-framed-picture-on-a-pink-background-2eO7bInLdRs" target="_blank" rel="noopener noreferrer">a photo by abdulrahman jamal on Unsplash</a>, selected by Emily Ryan.</p>
+    </section>
+
+    <section class="content-section dark-section shadow-wall" id="visual-references" aria-labelledby="visual-reference-title">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">04 · References gathered by Emily Ryan</p>
+          <h2 id="visual-reference-title">Other ways to see the cave</h2>
+        </div>
+        <p>An animated take on the rat race and a behind-the-scenes look at how Magritte’s window illusion works.</p>
+      </div>
       <div class="editorial-block gallery-screening" id="gallery-screening" aria-labelledby="gallery-screening-heading">
-        <p class="eyebrow">Gallery screening</p>
-        <h3 id="gallery-screening-heading">Watch the references</h3>
+        <p class="eyebrow">Screening</p>
+        <h3 id="gallery-screening-heading">Watch the films</h3>
         <div class="editorial-grid screening-grid">
           <article>
             <h4><cite>Happiness</cite></h4>
-            <p>Steve Cutts’s animated rat race.</p>
+            <p>Steve Cutts’s animated rat race shows how everyday routines can make a whole system feel normal.</p>
             <div class="screening-player" data-screening-video="e9dZQelULDk" data-screening-title="Happiness by Steve Cutts">
               <button type="button" hidden>Play <i>Happiness</i></button>
             </div>
@@ -401,66 +424,6 @@
           </article>
         </div>
       </div>
-    </section>
-
-    <section class="content-section dark-section shadow-wall" id="visual-references" aria-labelledby="visual-reference-title">
-      <div class="section-heading">
-        <div>
-          <p class="eyebrow">04 · References gathered by Emily Ryan</p>
-          <h2 id="visual-reference-title">Other ways to see the cave</h2>
-        </div>
-      </div>
-        <div class="visual-reference-grid" data-lantern-stop="group">
-          <article data-lantern-shadow>
-            <p class="visual-reference-kind">01 / Installation</p>
-            <h4><cite>Descent into Limbo</cite></h4>
-            <p class="visual-reference-byline">Anish Kapoor · 1992</p>
-            <p>A real opening in the floor can look like a flat black circle. It’s a useful comparison for the lantern: the light changes what you can tell about the surface in front of you.</p>
-            <a href="https://anishkapoor.com/75/descent-into-limbo" target="_blank" rel="noopener noreferrer">See the installation on Kapoor’s site <span class="text-arrow text-arrow--out" aria-hidden="true"></span></a>
-          </article>
-          <article data-lantern-shadow>
-            <p class="visual-reference-kind">02 / Mural</p>
-            <h4><cite>Gods of the Modern World</cite></h4>
-            <p class="visual-reference-byline">José Clemente Orozco · 1932–34</p>
-            <p>Emily’s original Orozco reference was this mural panel. Orozco stages a lesson led by skeletons in academic robes, asking what happens when inherited authority goes unquestioned.</p>
-            <a href="https://hoodmuseum.dartmouth.edu/objects/p.934.13.17" target="_blank" rel="noopener noreferrer">View at the Hood Museum <span class="text-arrow text-arrow--out" aria-hidden="true"></span></a>
-          </article>
-          <article data-lantern-shadow>
-            <p class="visual-reference-kind">03 / Animation</p>
-            <h4><cite>Happiness</cite></h4>
-            <p class="visual-reference-byline">Steve Cutts · 2017</p>
-            <p>Cutts literalises the rat race. For our film, the useful parallel is how a sequence of ordinary actions makes a whole system feel normal without anyone saying it out loud.</p>
-            <a href="https://www.youtube.com/watch?v=e9dZQelULDk" target="_blank" rel="noopener noreferrer">Watch the original film <span class="text-arrow text-arrow--out" aria-hidden="true"></span></a>
-          </article>
-          <article data-lantern-shadow>
-            <p class="visual-reference-kind">04 / Interactive installation</p>
-            <h4><cite>Universe of Water Particles on a Rock where People Gather</cite></h4>
-            <p class="visual-reference-byline">teamLab · 2018–</p>
-            <p>A simulated waterfall changes course around people in the room. Our lantern works in a similar way: what appears on the wall depends on where you move.</p>
-            <a href="https://www.teamlab.art/w/iwa-waterparticles/" target="_blank" rel="noopener noreferrer">View the installation at teamLab <span class="text-arrow text-arrow--out" aria-hidden="true"></span></a>
-          </article>
-          <article data-lantern-shadow>
-            <p class="visual-reference-kind">05 / Textile installation</p>
-            <h4><cite>The Key in the Hand</cite></h4>
-            <p class="visual-reference-byline">Chiharu Shiota · 2015</p>
-            <p>Keys suspended in a web of red thread suggest memories and stories we can sense without fully seeing. That gap between recognition and understanding echoes the cave.</p>
-            <a href="https://www.chiharu-shiota.com/the-key-in-the-hand-1" target="_blank" rel="noopener noreferrer">See the installation on Shiota’s site <span class="text-arrow text-arrow--out" aria-hidden="true"></span></a>
-          </article>
-          <article data-lantern-shadow>
-            <p class="visual-reference-kind">06 / Immersive projection</p>
-            <h4><cite>Projection installations</cite></h4>
-            <p class="visual-reference-byline">Peter Kogler</p>
-            <p>Repeated projected patterns make walls and floors hard to read. Like the cave shadows, the images reshape what viewers think the space is doing.</p>
-            <a href="https://galleriabarovier.com/artists/38-peter-kogler/" target="_blank" rel="noopener noreferrer">See Kogler’s work at Galleria Barovier <span class="text-arrow text-arrow--out" aria-hidden="true"></span></a>
-          </article>
-          <article data-lantern-shadow>
-            <p class="visual-reference-kind">07 / Video art</p>
-            <h4><cite>The Reflecting Pool</cite></h4>
-            <p class="visual-reference-byline">Bill Viola · 1977–79</p>
-            <p>The figure and the reflections in the pool seem to follow different clocks. As in the cave, a reflection reveals some things while concealing others.</p>
-            <a href="https://www.artic.edu/artworks/108765/the-reflecting-pool-collected-works" target="_blank" rel="noopener noreferrer">See the Art Institute’s collection record <span class="text-arrow text-arrow--out" aria-hidden="true"></span></a>
-          </article>
-        </div>
     </section>
 
     <section class="content-section psychology-section shadow-wall" id="process" aria-labelledby="process-heading">
