@@ -274,3 +274,37 @@ h2 { white-space: normal; }
 .film-manuscript li { padding: .35rem 0 .35rem .3rem; }
 .film-manuscript li::marker, .manuscript-line { color: var(--reading-secondary); }
 .manuscript-line { display: block; }
+
+/* Editorial additions remain readable without the lantern or JavaScript. */
+.introduction-copy { margin: 0 auto 2rem; max-width: 72ch; }
+.editorial-block { max-width: var(--content-width); margin: 2.8rem auto; scroll-margin-top: 84px; }
+.editorial-block > h3 { margin: .25rem 0 .55rem; font-size: clamp(1.35rem, 3vw, 1.85rem); }
+.editorial-block > p:not(.eyebrow) { margin: 0 0 1.2rem; max-width: 70ch; line-height: 1.6; }
+.editorial-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1px; border: 1px solid #806747; background: #806747; }
+.editorial-grid > article { min-width: 0; padding: clamp(1rem, 2.5vw, 1.55rem); background: #2b241d; color: var(--cream); }
+.editorial-grid h3, .editorial-grid h4 { margin: 0 0 .5rem; color: #ffe4b8; font-size: 1.13rem; }
+.editorial-grid p { margin: 0 0 .7rem; line-height: 1.55; }
+.editorial-grid p:last-child { margin-bottom: 0; }
+.editorial-grid a { color: #ffd295; text-underline-offset: .23em; }
+.storyboard-block { margin-block: 1.2rem 0; }
+.storyboard-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.storyboard-grid .eyebrow { margin-bottom: .5rem; }
+.brighter-view .editorial-grid > article { background: #3c3026; }
+@media (max-width: 760px) { .storyboard-grid { grid-template-columns: 1fr; } }
+@media (max-width: 620px) { .editorial-grid { grid-template-columns: 1fr; } }
+.gallery-screening { margin-bottom: 0; }
+.screening-grid > article { display: flex; flex-direction: column; }
+.screening-player { margin-block: auto .7rem; }
+.screening-player:has(iframe, button:not([hidden])) { aspect-ratio: 16 / 9; }
+.screening-player iframe, .screening-player button {
+  display: block;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  border: 1px solid #967446;
+  background: #16110d;
+  color: var(--cream);
+}
+.screening-player button[hidden] { display: none; }
+.screening-player button { font: inherit; font-weight: 600; cursor: pointer; }
+.screening-player button:hover, .screening-player button:focus-visible { background: #3a2a1e; }

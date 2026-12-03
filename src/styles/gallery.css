@@ -223,3 +223,20 @@
 .artwork-section .gallery-wall::before {
   background: radial-gradient(ellipse at 48% 54%, rgb(131 79 34 / .13), transparent 72%);
 }
+
+/* Emily's photograph, sliced at the corners so the frame fits each artwork. */
+.gallery-wall .frame-recess {
+  padding: 0;
+  border: clamp(10px, 1.65vw, 20px) solid #78522b;
+  border-image: url('/media/artwork/emily-gold-frame.svg') 23 25 24 24 stretch;
+  background: #1b1510;
+}
+.gallery-wall .frame-recess::after { inset: 0; }
+.frame-photo-credit {
+  margin: .8rem auto 0;
+  color: var(--muted);
+  font-size: .85rem;
+  line-height: 1.5;
+  text-align: right;
+}
+.frame-photo-credit a { text-underline-offset: .18em; }

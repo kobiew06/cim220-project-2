@@ -32,3 +32,21 @@ if (/^[a-zA-Z0-9_-]{11}$/.test(id)) {
     player.append(frame);
   }
 }
+
+
+for (const player of document.querySelectorAll('[data-screening-video]')) {
+  const videoId = player.dataset.screeningVideo;
+  const control = player.querySelector('button');
+  if (!control || !/^[a-zA-Z0-9_-]{11}$/.test(videoId)) continue;
+  control.hidden = false;
+  control.addEventListener('click', () => {
+    const frame = document.createElement('iframe');
+    frame.src = 'https://www.youtube-nocookie.com/embed/' + videoId + '?autoplay=1&playsinline=1&rel=0';
+    frame.title = player.dataset.screeningTitle;
+    frame.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
+    frame.allowFullscreen = true;
+    frame.referrerPolicy = 'strict-origin-when-cross-origin';
+    player.replaceChildren(frame);
+    frame.focus({ preventScroll: true });
+  }, { once: true });
+}

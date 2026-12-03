@@ -3,6 +3,11 @@ import './page/navigation-menu.js';
 import './page/accessibility.js';
 import './page/gallery.js';
 
+document.querySelector('[data-open-manuscript]')?.addEventListener('click', () => {
+  const manuscript = document.querySelector('#working-manuscript');
+  if (manuscript) manuscript.open = true;
+});
+
 const page = document.documentElement;
 const revealPage = () => page.classList.remove('is-loading');
 

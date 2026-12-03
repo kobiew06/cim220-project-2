@@ -56,8 +56,9 @@
   </div>
   <header class="site-header">
     <div class="site-header-brand">
-      <a class="site-name" href="#top" aria-label="The Allegory of the Cave — back to top">
-        <span class="site-mark" aria-hidden="true"></span>
+      <a class="site-name" href="#top" aria-label="Home: return to the cave entrance">
+        <svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m2.5 9 7.5-6 7.5 6M5 8v8h10V8m-7 8v-4h4v4"/></svg>
+        <span>Home</span>
       </a>
       <a class="presentation-header-link" href="%BASE_URL%present/short.html?edition=15a" aria-label="Present the CIM220 slide deck">Present</a>
       <details class="site-accessibility">
@@ -76,10 +77,11 @@
       <span aria-hidden="true"></span>
     </button>
     <nav id="main-navigation" aria-label="Main navigation" data-lenis-prevent-touch>
-      <a href="#top">Intro</a>
+      <a href="#project">Intro</a>
       <a href="#film">Film</a>
       <a href="#psychology">Psychology</a>
       <a href="#artwork">Gallery</a>
+      <a href="#storyboards">Storyboards</a>
       <a href="#process">Process</a>
       <a href="#team">Team</a>
     </nav>
@@ -95,12 +97,12 @@
   </section>
 
   <main>
-    <section class="intro" id="project">
+    <section class="intro" id="project" aria-labelledby="project-heading">
       <div class="intro-heading">
         <div class="intro-title">
           <p class="eyebrow">CIM220 · Project 2</p>
           <div class="intro-title-line">
-            <h1 tabindex="-1">The Allegory of the Cave</h1>
+            <h1 id="project-heading">The Allegory of the Cave</h1>
             <a class="presentation-link" href="%BASE_URL%present/short.html?edition=15a" aria-label="Present the CIM220 slide deck">
               <svg viewBox="0 0 20 20" width="15" height="15" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3.5h14v9H3zm7 9v4m-3 0h6"/></svg>
               Present
@@ -108,6 +110,10 @@
           </div>
         </div>
         <p class="intro-copy">What happens when the routines we live by start to feel like the only way to live?</p>
+      </div>
+      <div class="context-copy introduction-copy">
+        <p>In Book VII of Plato’s <cite>Republic</cite>, Socrates asks Glaucon to imagine prisoners who have only ever seen shadows on a wall. When one prisoner leaves and sees what casts them, he has to rethink what he took for reality. The others have good reason to find his story hard to believe: the wall is all they’ve known.</p>
+        <p>Our team reimagines that cave through a short film prototype, a lantern-led gallery and research into how habits, expectations and group beliefs shape what we notice. The cave becomes a question about ordinary life: what might we miss by only looking where we’re used to looking?</p>
       </div>
       <figure class="reference-image hero-image">
         <img src="%BASE_URL%media/cave-shadows.webp" data-reveal-src="%BASE_URL%media/modern-day-cave.webp" alt="A seated figure faces firelit shadows. Moving the lantern reveals the same figure facing a TV in a modern living room." fetchpriority="high">
@@ -124,7 +130,7 @@
           <p class="eyebrow">01 · Film proof of concept</p>
           <h2 id="film-heading">The film</h2>
         </div>
-        <p>This 59-second prototype tests the move from cave shadows to everyday routines. It shows the direction for a longer film, not a finished cut.</p>
+        <p>Our 59-second proof of concept retells Plato’s cave through the rhythms of a modern day. It tests how cave shadows can become familiar routines and asks what might change when we start questioning them. This is a prototype, not the final film.</p>
       </div>
       <div class="film-copy">
         <div class="film-player" data-film-player hidden></div>
@@ -227,6 +233,24 @@
           <a href="https://pubmed.ncbi.nlm.nih.gov/21859902/">Read the study: Neal et al. (2011)</a>
         </div>
       </aside>
+      <div class="editorial-block" id="psychology-references" aria-labelledby="psychology-references-heading">
+        <p class="eyebrow">Research gathered by Emily Ryan</p>
+        <h3 id="psychology-references-heading">Eleven ways to read the shadows</h3>
+        <p>These concepts offer different ways to interpret the allegory. The links lead to original research, reviews or further reading.</p>
+        <div class="editorial-grid">
+          <article><h4>Confirmation bias</h4><p>We tend to seek or weigh evidence in ways that favour what we already believe. A prisoner might remember shadows that support an explanation and overlook the ones that do not.</p><a href="https://doi.org/10.1037/1089-2680.2.2.175" target="_blank" rel="noopener noreferrer">Nickerson’s review</a></article>
+          <article><h4>Cognitive dissonance</h4><p>Conflicting beliefs or actions can feel uncomfortable. The returning prisoner’s story challenges a picture of the world the others have spent years relying on.</p><a href="https://reference-global.com/article/10.5334/irsp.277" target="_blank" rel="noopener noreferrer">Read the research</a></article>
+          <article><h4>Denial</h4><p>Evidence can be rejected when accepting it feels threatening. The prisoners might dismiss the escapee rather than admit that their familiar world is incomplete.</p><a href="https://doi.org/10.4324/9780429424434-3" target="_blank" rel="noopener noreferrer">Read the chapter on science denial</a></article>
+          <article><h4>Perceptual set</h4><p>What we expect to see shapes how we interpret ambiguous information. With only the wall as a reference, the prisoners have little reason to see the shadows as projections.</p><a href="https://psycnet.apa.org/record/2007-02156-002" target="_blank" rel="noopener noreferrer">Read the research</a></article>
+          <article><h4>Social conformity</h4><p>People sometimes align with the group to fit in or because they trust its judgement. A prisoner might doubt the shadows privately and still agree with the others aloud.</p><a href="https://reference-global.com/article/10.5334/irsp.874" target="_blank" rel="noopener noreferrer">Read the research</a></article>
+          <article><h4>Groupthink</h4><p>A group’s drive for agreement can suppress discussion of alternatives. In the cave, each unchallenged agreement makes the next question harder to ask.</p><a href="https://www.regent.edu/journal/emerging-leadership-journeys/groupthink-theory/" target="_blank" rel="noopener noreferrer">Read Rose’s literature review</a></article>
+          <article><h4>Mere-exposure effect</h4><p>Repeated exposure can change how much we like something. The cave’s shadows are familiar, but that feeling tells the prisoners little about what produces them.</p><a href="https://pubmed.ncbi.nlm.nih.gov/28263645/" target="_blank" rel="noopener noreferrer">Read the meta-analysis</a></article>
+          <article><h4>Motivated reasoning</h4><p>What we want to believe can influence the reasoning we find convincing. The prisoners might accept explanations that let them keep their familiar understanding.</p><a href="https://doi.org/10.1007/s11109-013-9238-0" target="_blank" rel="noopener noreferrer">Read the political reasoning study</a></article>
+          <article><h4>Resistance to belief change</h4><p>Established beliefs can persist even when challenged. The story invites us to ask what kind of evidence would actually persuade someone who has never left the cave.</p><a href="https://muse.jhu.edu/pub/1/article/603152/summary" target="_blank" rel="noopener noreferrer">Read the related article</a></article>
+          <article><h4>Illusion of knowledge</h4><p>Confidence can outrun understanding. Knowing the names and movements of the shadows still does not tell the prisoners how the images are made.</p><a href="https://pdfs.semanticscholar.org/258e/13ad15d568dbf44b23647df71f3ac25e124c.pdf" target="_blank" rel="noopener noreferrer">Read the study (PDF)</a></article>
+          <article><h4>Perspective-taking</h4><p>Trying to see another point of view can help explain disagreement. The prisoners and the escapee have very different evidence, so asking about the other person’s experience matters more than assuming it.</p><a href="https://pubmed.ncbi.nlm.nih.gov/29620401/" target="_blank" rel="noopener noreferrer">Read the perspective study</a></article>
+        </div>
+      </div>
       <div class="resource-row">
         <p>The original allegory</p>
         <a href="https://classics.mit.edu/Plato/republic.8.vii.html">Read Plato’s <cite>Republic</cite>, Book VII</a>
@@ -290,6 +314,7 @@
           </figure>
         </div>
       </div>
+      <p class="frame-photo-credit">Gallery frames adapted from <a href="https://unsplash.com/photos/a-gold-framed-picture-on-a-pink-background-2eO7bInLdRs" target="_blank" rel="noopener noreferrer">a photo by abdulrahman jamal on Unsplash</a>, selected by Emily Ryan.</p>
       <article class="gallery-feature" data-lantern-shadow id="magritte" aria-labelledby="magritte-title">
         <div class="gallery-feature-copy">
           <p class="eyebrow">Emily Ryan’s featured pick</p>
@@ -314,7 +339,7 @@
             <h4><cite>Descent into Limbo</cite></h4>
             <p class="visual-reference-byline">Anish Kapoor · 1992</p>
             <p>A real opening in the floor can look like a flat black circle. It’s a useful comparison for the lantern: the light changes what you can tell about the surface in front of you.</p>
-            <a href="https://anishkapoor.com/180/in-conversation-with-john-tusa-2" target="_blank" rel="noopener noreferrer">Read Kapoor on the work <span class="text-arrow text-arrow--out" aria-hidden="true"></span></a>
+            <a href="https://anishkapoor.com/75/descent-into-limbo" target="_blank" rel="noopener noreferrer">See the installation on Kapoor’s site <span class="text-arrow text-arrow--out" aria-hidden="true"></span></a>
           </article>
           <article data-lantern-shadow>
             <p class="visual-reference-kind">02 / Mural</p>
@@ -337,13 +362,87 @@
             <p>A simulated waterfall changes course around people in the room. Our lantern works in a similar way: what appears on the wall depends on where you move.</p>
             <a href="https://www.teamlab.art/w/iwa-waterparticles/" target="_blank" rel="noopener noreferrer">View the installation at teamLab <span class="text-arrow text-arrow--out" aria-hidden="true"></span></a>
           </article>
+          <article data-lantern-shadow>
+            <p class="visual-reference-kind">05 / Textile installation</p>
+            <h4><cite>The Key in the Hand</cite></h4>
+            <p class="visual-reference-byline">Chiharu Shiota · 2015</p>
+            <p>Keys suspended in a web of red thread suggest memories and stories we can sense without fully seeing. That gap between recognition and understanding echoes the cave.</p>
+            <a href="https://www.chiharu-shiota.com/the-key-in-the-hand-1" target="_blank" rel="noopener noreferrer">See the installation on Shiota’s site <span class="text-arrow text-arrow--out" aria-hidden="true"></span></a>
+          </article>
+          <article data-lantern-shadow>
+            <p class="visual-reference-kind">06 / Immersive projection</p>
+            <h4><cite>Projection installations</cite></h4>
+            <p class="visual-reference-byline">Peter Kogler</p>
+            <p>Repeated projected patterns make walls and floors hard to read. Like the cave shadows, the images reshape what viewers think the space is doing.</p>
+            <a href="https://galleriabarovier.com/artists/38-peter-kogler/" target="_blank" rel="noopener noreferrer">See Kogler’s work at Galleria Barovier <span class="text-arrow text-arrow--out" aria-hidden="true"></span></a>
+          </article>
+          <article data-lantern-shadow>
+            <p class="visual-reference-kind">07 / Video art</p>
+            <h4><cite>The Reflecting Pool</cite></h4>
+            <p class="visual-reference-byline">Bill Viola · 1977–79</p>
+            <p>The figure and the reflections in the pool seem to follow different clocks. As in the cave, a reflection reveals some things while concealing others.</p>
+            <a href="https://www.artic.edu/artworks/108765/the-reflecting-pool-collected-works" target="_blank" rel="noopener noreferrer">See the Art Institute’s collection record <span class="text-arrow text-arrow--out" aria-hidden="true"></span></a>
+          </article>
+        </div>
+      </div>
+      <div class="editorial-block gallery-screening" id="gallery-screening" aria-labelledby="gallery-screening-heading">
+        <p class="eyebrow">Gallery screening</p>
+        <h3 id="gallery-screening-heading">Watch the references</h3>
+        <div class="editorial-grid screening-grid">
+          <article>
+            <h4><cite>Happiness</cite></h4>
+            <p>Steve Cutts’s animated rat race.</p>
+            <div class="screening-player" data-screening-video="e9dZQelULDk" data-screening-title="Happiness by Steve Cutts">
+              <button type="button" hidden>Play <i>Happiness</i></button>
+            </div>
+            <a href="https://www.youtube.com/watch?v=e9dZQelULDk" target="_blank" rel="noopener noreferrer">Watch on YouTube</a>
+          </article>
+          <article>
+            <h4><cite>Miniature Masters: The Human Condition</cite></h4>
+            <p>The National Gallery of Art recreates Magritte’s window illusion in miniature.</p>
+            <div class="screening-player" data-screening-video="kn7xFPDYl8I" data-screening-title="Miniature Masters: The Human Condition, National Gallery of Art">
+              <button type="button" hidden>Play <i>Miniature Masters</i></button>
+            </div>
+            <a href="https://www.nga.gov/stories/videos/miniature-masters-rene-magrittes-la-condition-humaine" target="_blank" rel="noopener noreferrer">Watch at the National Gallery of Art</a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="content-section dark-section" id="storyboards" aria-labelledby="storyboards-heading">
+      <div class="section-heading">
+        <div><p class="eyebrow">04 · Narrative development</p><h2 id="storyboards-heading">Comics and storyboards</h2></div>
+        <p>Three treatments of the same allegory, with written breakdowns supplied by Emily Ryan.</p>
+      </div>
+      <div class="editorial-block storyboard-block">
+        <p>These treatments show directions the story could take. The Able manuscript arrived after the proof-of-concept edit and wasn’t used to make it.</p>
+        <div class="editorial-grid storyboard-grid">
+          <article>
+            <p class="eyebrow">Comic 01 · Abstract</p>
+            <h3>What cave are you in?</h3>
+            <p>A prisoner breaks free, but hands pull them back. A black panel skips to a city where work, screens and the pursuit of money become the new shadows. The story ends with a person alone in a crowd.</p>
+            <p>With no named guide, this version puts the final question directly to the reader.</p>
+          </article>
+          <article>
+            <p class="eyebrow">Comic 02 · Character-led</p>
+            <h3>Able steps outside</h3>
+            <p>Able steps into daylight and his clothes change as he enters the present. He sees people consumed by work, notifications and money, then sits with someone who feels alone.</p>
+            <p>He asks questions instead of offering an escape: “What’s keeping you in there?”</p>
+            <a href="#working-manuscript" data-open-manuscript>Read the Able manuscript</a>
+          </article>
+          <article>
+            <p class="eyebrow">Comic 03 · Educational</p>
+            <h3>Are you seeing the whole picture?</h3>
+            <p>A boy turns from the cave wall and climbs toward the light as the shadows warp. In parallel, a boy in the modern world stops and turns against a crowd.</p>
+            <p>The two turns make questioning visible. The prompts connect the story to attention, habit and conformity without using a named guide.</p>
+          </article>
         </div>
       </div>
     </section>
 
     <section class="content-section psychology-section shadow-wall" id="process" aria-labelledby="process-heading">
       <div class="section-heading">
-        <div><p class="eyebrow">04 · Production</p><h2 id="process-heading">Process and team</h2></div>
+        <div><p class="eyebrow">05 · Production</p><h2 id="process-heading">Process and team</h2></div>
         <p>How we built the film prototype and the interactive site.</p>
       </div>
       <div class="process-steps" data-lantern-stop="group">

@@ -30,11 +30,11 @@
 .site-accessibility-panel label { display: flex; gap: .62rem; align-items: center; min-height: 44px; cursor: pointer; font-weight: 700; }
 .site-accessibility-panel input { width: 18px; height: 18px; margin: 0; accent-color: #fbc246; }
 .site-accessibility-panel p { margin: -.1rem 0 .4rem 1.75rem; color: #e1c7ac; font-size: .79rem; line-height: 1.4; }
-@media (681px <= width <= 850px) {
+@media (901px <= width <= 1040px) {
   .site-header { gap: 12px; padding-inline: 20px; }
   .site-header nav { gap: 14px; }
 }
-@media (max-width: 680px) {
+@media (max-width: 900px) {
   .site-accessibility-panel {
     position: fixed;
     inset: 62px auto auto var(--header-inset, 16px);

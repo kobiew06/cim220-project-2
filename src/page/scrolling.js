@@ -73,9 +73,16 @@ const navigateToSection = (event) => {
   if (!target) return;
   event.preventDefault();
   event.stopPropagation();
-  if (lenis.isLocked) return;
+  if (location.hash !== link.hash) history.pushState(null, '', link.hash);
   lenis.resize();
-  scrollTo(target, { duration: mobileLayout.matches ? 0.55 : undefined });
+  if (target === document.body && canTravel() && window.scrollY <= caveTravelBounds(window.scrollY).title) {
+    playCaveTravel('out');
+    return;
+  }
+  scrollTo(target === document.body ? 0 : target, {
+    duration: reducedMotion.matches ? 0 : mobileLayout.matches ? 0.55 : 0.7,
+    force: true,
+  });
 };
 header.addEventListener('click', navigateToSection);
 
@@ -131,9 +138,11 @@ const startEntranceWithKey = (event) => {
 };
 window.addEventListener('keydown', startEntranceWithKey);
 
-function scrollTo(target, { duration, lock = false } = {}) {
+function scrollTo(target, { duration, lock = false, force = false } = {}) {
   lenis.scrollTo(target, {
     duration,
+    immediate: duration === 0,
+    force,
     easing: duration === undefined ? undefined : gsap.parseEase('sine.inOut'),
     lock,
     userData: { siteNavigation: true },
