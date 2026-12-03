@@ -360,3 +360,37 @@ main > :is(#film, #psychology, #artwork, #process) > .section-heading {
     linear-gradient(180deg, #251d1444, #2a221b 1180px), url('/media/gallery-rock.webp');
 }
 .brighter-view main > #process { background: #473a2e; }
+
+/* The research index is for reading, not carousel navigation. */
+.research-index { max-width: 48rem; border-top: 1px solid #a2855c; }
+.research-index details { color: var(--cream); border-bottom: 1px solid #a2855c; background: #201d1773; }
+.research-index summary {
+  display: grid;
+  grid-template-columns: 1.8rem minmax(0, 1fr) 1rem;
+  align-items: center;
+  column-gap: clamp(.45rem, 2vw, 1rem);
+  min-height: 3.2rem;
+  padding: .7rem clamp(.65rem, 2vw, 1.15rem);
+  font-weight: 650;
+  cursor: pointer;
+  list-style: none;
+}
+.research-index summary::-webkit-details-marker { display: none; }
+.research-index summary::marker { content: ""; }
+.research-index summary:hover, .research-index summary:focus-visible { background: #a5834929; }
+.research-index summary:focus-visible { outline-offset: -2px; }
+.research-index details[open] { background: #2d291f; }
+.brighter-view .research-index details[open] { background: #373329; }
+.research-number { color: #f6c17f; font-size: .78rem; letter-spacing: .08em; font-variant-numeric: tabular-nums; }
+.research-toggle { width: .8rem; height: .8rem; color: #f6c17f; position: relative; }
+.research-toggle::before, .research-toggle::after { content: ""; position: absolute; background: currentColor; border-radius: 1px; }
+.research-toggle::before { inset: calc(50% - 1px) 0; }
+.research-toggle::after { inset: 0 calc(50% - 1px); }
+.research-index details[open] .research-toggle::after { display: none; }
+.research-answer {
+  padding: 0 clamp(.65rem, 2vw, 1.15rem) .95rem calc(clamp(.65rem, 2vw, 1.15rem) + 1.8rem + clamp(.45rem, 2vw, 1rem));
+  color: var(--reading-text);
+  line-height: 1.6;
+}
+.research-answer p { margin: 0 0 .55rem; max-width: 60ch; }
+.research-answer a { color: #ffd295; text-underline-offset: .23em; }
