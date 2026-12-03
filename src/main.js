@@ -2,6 +2,7 @@ import './page/typography.js';
 import './page/navigation-menu.js';
 import './page/accessibility.js';
 import './page/gallery.js';
+import './page/research-cards.js';
 
 document.querySelector('[data-open-manuscript]')?.addEventListener('click', () => {
   const manuscript = document.querySelector('#working-manuscript');

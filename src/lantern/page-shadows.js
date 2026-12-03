@@ -1,6 +1,6 @@
 // Project HTML shadows away from the lantern without changing layout.
 export function createPageShadows() {
-  const targets = [...document.querySelectorAll('main h1, main h2, main h3, main h4, main p, main li, main img, main [data-lantern-shadow]')].filter(element => !element.closest('.gallery-frames, .film-credits')).map((element) => {
+  const targets = [...document.querySelectorAll('main h1, main h2, main h3, main h4, main p, main li, main img, main [data-lantern-shadow]')].filter(element => !element.closest('.gallery-frames, .film-credits, .research-cards')).map((element) => {
     const type = element.matches('img,[data-lantern-shadow]') ? 'image' : 'text';
     element.classList.add(`lantern-shadow-${type}`);
     return { element, type, x: 0, y: 0, halfWidth: 0, halfHeight: 0 };
