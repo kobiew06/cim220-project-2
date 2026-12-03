@@ -316,3 +316,47 @@ h2 { white-space: normal; }
   border-top: 1px solid var(--line);
 }
 @media (min-width: 761px) { .process-storyboards .storyboard-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+
+/* Distinct rooms with an easy-to-spot threshold between them. */
+main > .content-section {
+  box-shadow: inset 0 1px 0 var(--room-seam, #8d6944);
+}
+main > #project {
+  /* Leave the entrance-to-title fade transparent at the top. */
+  background-image: linear-gradient(180deg, transparent 0, #342c24 19rem);
+}
+main > #film {
+  --room-seam: #967248;
+  background: #191613;
+}
+main > #psychology {
+  --room-seam: #8f7d56;
+  background: #35362a;
+}
+main > #artwork {
+  --room-seam: #a27a4d;
+  background:
+    linear-gradient(180deg, #181410 0, #1a1611d9 70px, #1a161175 155px, transparent 310px),
+    linear-gradient(180deg, #18120e22, #17131058 620px, #181511 1180px),
+    #1b1713 url('/media/gallery-rock.webp') center top / 670px auto repeat;
+}
+main > #process {
+  --room-seam: #a17a53;
+  background: #383026;
+}
+main > :is(#film, #psychology, #artwork, #process) > .section-heading {
+  margin-bottom: clamp(1.5rem, 3.2vw, 2.6rem);
+}
+#psychology-references, #gallery-screening {
+  border-top: 1px solid #ab83538c;
+  padding-top: clamp(1.25rem, 3vw, 2rem);
+}
+.brighter-view main > #project { background-image: linear-gradient(180deg, transparent 0, #44382d 19rem); }
+.brighter-view main > #film { background: #282119; }
+.brighter-view main > #psychology { background: #434537; }
+.brighter-view main > #artwork {
+  background-color: #2e2621;
+  background-image: linear-gradient(180deg, #251f18 0, #251f18b8 105px, transparent 325px),
+    linear-gradient(180deg, #251d1444, #2a221b 1180px), url('/media/gallery-rock.webp');
+}
+.brighter-view main > #process { background: #473a2e; }
