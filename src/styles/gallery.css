@@ -227,7 +227,7 @@
 /* Emily's photograph, sliced at the corners so the frame fits each artwork. */
 .gallery-wall .frame-recess {
   padding: 0;
-  border: clamp(10px, 1.65vw, 20px) solid #78522b;
+  border: clamp(18px, 2.7vw, 34px) solid #78522b;
   border-image: url('/media/artwork/emily-gold-frame.svg') 23 25 24 24 stretch;
   background: #1b1510;
 }
