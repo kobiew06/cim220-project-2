@@ -308,3 +308,11 @@ h2 { white-space: normal; }
 .screening-player button[hidden] { display: none; }
 .screening-player button { font: inherit; font-weight: 600; cursor: pointer; }
 .screening-player button:hover, .screening-player button:focus-visible { background: #3a2a1e; }
+
+.process-storyboards {
+  max-width: 720px;
+  margin: 2.4rem auto 0;
+  padding-top: 1.35rem;
+  border-top: 1px solid var(--line);
+}
+@media (min-width: 761px) { .process-storyboards .storyboard-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
