@@ -2,6 +2,8 @@
   <h1>The Allegory of the Cave</h1>
   <p>An interactive reinterpretation of Plato's allegory for CIM220 Project 2.</p>
   <p>
+    <a href="https://kobiew06.github.io/cim220-project-2/">Live site</a>
+    ·
     <a href="https://docs.google.com/document/d/1Tbfb3tGZK9Adgww43f8-259KkZWe2DzW6KcXMTVv4PE/edit?tab=t.0">Project documentation</a>
     ·
     <a href="#getting-started">Run locally</a>
