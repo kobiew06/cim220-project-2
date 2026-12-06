@@ -1,0 +1,282 @@
+{
+  "slides": [
+    {
+      "title": "The Cave",
+      "src": "./slides/group-01.jpg",
+      "alt": "CIM220 PROJECT 2 The Cave When a routine starts to feel like the only way to live. A 59-second film prototype and an interactive website Kobie Wildermoth · Brodey Bright Emily Ryan · Nikos Vasilellis 1 December 2026",
+      "links": []
+    },
+    {
+      "title": "Overview",
+      "src": "./slides/group-02.jpg",
+      "alt": "PROJECT OVERVIEW Overview Plato’s cave Our question What we made 02 / 16 People mistake shadows for the whole world because it is all they know. When do familiar routines start to feel like the only way to live? An interactive cave website and a 59-second proof-of-concept film.",
+      "links": []
+    },
+    {
+      "title": "Artistic vision",
+      "src": "./slides/group-03.jpg",
+      "alt": "ARTISTIC VISION Artistic vision Modern cave An ordinary workday becomes a modern take on Plato’s cave. Visual direction Firelight, shadows and familiar objects connect the cave to modern life. Audience experience Use the lantern to discover a second scene. The film takes that same idea into an everyday routine. Nikos’s starting points: Sophie’s World by Jostein Gaarder and The Matrix. 03 / 16",
+      "links": []
+    },
+    {
+      "title": "Research",
+      "src": "./slides/group-04.jpg",
+      "alt": "WHY ROUTINES STICK Research Stale vs fresh The cinema cue When it’s a rut Neal, Wood, Wu & Kurlander (2011) Source: Neal, Wood, Wu & Kurlander (2011) 04 / 16 Cinema regulars ate about as much stale popcorn as fresh, even though they liked the stale popcorn less. Away from the cinema, that pattern didn’t hold. The setting helped trigger the habit. A routine can become a rut when you keep doing it even after it stops serving you.",
+      "links": [
+        {
+          "url": "https://www.google.com/url?q=https://pubmed.ncbi.nlm.nih.gov/21859902/&sa=D&source=editors&ust=1796559058666211&usg=AOvVaw21Dc4lqsOkEyA23kFL-IsA",
+          "label": "Source: Neal, Wood, Wu & Kurlander (2011)"
+        },
+        {
+          "url": "https://www.google.com/url?q=https://pubmed.ncbi.nlm.nih.gov/21859902/&sa=D&source=editors&ust=1796559058666312&usg=AOvVaw3LonM5kq-8Grq4TsUlDxHd",
+          "label": "Source: Neal, Wood, Wu & Kurlander (2011)"
+        }
+      ]
+    },
+    {
+      "title": "Team contributions",
+      "src": "./slides/group-05.jpg",
+      "alt": "PLANNING Team contributions Plan: a roughly three-minute film and an interactive website. The outcome was a working site and a 59-second proof of concept. Kobie · Computer Science Website structure and film edit. Brodey · Computer Science Lantern, 3D entrance and documentation draft. Emily · Graphic Design Website sketch, colour direction and a comic manuscript. Nikos · Animation Original Cave idea and philosophical framing. 05 / 16",
+      "links": []
+    },
+    {
+      "title": "Website process",
+      "src": "./slides/group-06.jpg",
+      "alt": "WEBSITE Website process Start with a static page Kobie built the page sections and left a hook for animation. Make light interactive Brodey built the moving lantern and 3D entrance. Dragging the lantern reveals a living room behind the cave wall. Refine the interaction Move the lantern off the video controls and keep gallery scrolling usable. 06 / 16 1 Nov · Static page 10 Nov · First moving light",
+      "links": []
+    },
+    {
+      "title": "Accessibility",
+      "src": "./slides/group-07.jpg",
+      "alt": "WEBSITE Accessibility Brighter View For visitors with low vision: clearer text and artwork, without needing to drag the lantern. Lite Mode For lower-end devices or people who prefer less motion: skip 3D and live effects, not the content. Where to find it Open Accessibility beside Present. Both settings are optional. 07 / 16 Kobie",
+      "links": []
+    },
+    {
+      "title": "Film process",
+      "src": "./slides/group-08.jpg",
+      "alt": "FILM Film process Where the idea came from Nikos’s reading of Plato gave us the starting point: what if an ordinary workday is its own cave? Why we scaled it back The deadline was close, some materials were still coming in, and we didn’t have an agreed script or shot plan. What I made instead A 59-second proof of concept, cut in CapCut from selected AI shots, stock footage and narration. Read the working manuscript Next: agree on a script, then allow more time and credits. 08 / 16 Cave · animal shadow Day · ordinary objects Kobie",
+      "links": [
+        {
+          "url": "https://www.google.com/url?q=https://kobiew06.github.io/cim220-project-2/%23working-manuscript&sa=D&source=editors&ust=1796559058902987&usg=AOvVaw2fOtG-MCylT9gkM7s0acdQ",
+          "label": "Read the working manuscript"
+        },
+        {
+          "url": "https://www.google.com/url?q=https://kobiew06.github.io/cim220-project-2/%23working-manuscript&sa=D&source=editors&ust=1796559058903144&usg=AOvVaw00Axy1ahpV4Al63Y293wXA",
+          "label": "Read the working manuscript"
+        }
+      ]
+    },
+    {
+      "title": "Film tests & editing",
+      "src": "./slides/group-09.jpg",
+      "alt": "FILM Film tests & editing What a polished shot takes Plan the shot → test a prompt → review the result → refine and regenerate → edit. Repeat shot by shot. My quick test: 3,000 credits 1,000: the cave-to-phone reveal became a fade and the alarm became a call. 2,000: a separate moving-shadows test. What I changed Edited in CapCut instead of spending more credits polishing a demo that wasn’t the planned group CapCut timeline from the demo film. 09 / 16 Kobie",
+      "links": []
+    },
+    {
+      "title": "Demo",
+      "src": "./slides/group-10.jpg",
+      "alt": "FILM + WEBSITE Demo 1. Watch the film Look for the shift from cave shadows to the alarm and everyday routines. 2. Move the lantern Reveal the living room behind the cave wall. The seated figure stays in place. 01 Play the 59-second film 02 Open the interactive cave 10 / 16 Cave wall Modern living room",
+      "links": [
+        {
+          "url": "https://www.google.com/url?q=https://youtu.be/qPTFpc_wwLA&sa=D&source=editors&ust=1796559058991684&usg=AOvVaw2Ioz0HDa3UVpiDz38sAgfL",
+          "label": "01 Play the 59-second film"
+        },
+        {
+          "url": "https://www.google.com/url?q=https://youtu.be/qPTFpc_wwLA&sa=D&source=editors&ust=1796559058991769&usg=AOvVaw0H96MChYuYvek9jFvhJZFQ",
+          "label": "01 Play the 59-second film"
+        },
+        {
+          "url": "https://www.google.com/url?q=https://kobiew06.github.io/cim220-project-2/&sa=D&source=editors&ust=1796559058992426&usg=AOvVaw23PJ3p-KUe_8-np6TI5Ikw",
+          "label": "02 Open the interactive cave"
+        },
+        {
+          "url": "https://www.google.com/url?q=https://kobiew06.github.io/cim220-project-2/&sa=D&source=editors&ust=1796559058992540&usg=AOvVaw3jSX3GgSJ02NPJJWsxomW_",
+          "label": "02 Open the interactive cave"
+        }
+      ]
+    },
+    {
+      "title": "Challenges & solutions",
+      "src": "./slides/group-11.jpg",
+      "alt": "CHALLENGES & RESPONSE Challenges & solutions What we needed A settled script, a shot list and supporting material before starting the full film. What happened Those handoffs didn’t land in time. The site could progress; the film had less editing time and the workload became uneven. What we did Made a 59-second proof of concept with what we had. Next time: name an owner, deadline and deliverable for each handoff. 11 / 16",
+      "links": []
+    },
+    {
+      "title": "Digital tools & collaboration",
+      "src": "./slides/group-12.jpg",
+      "alt": "DIGITAL TOOLS Digital tools & collaboration Slack Emily shared visual references and feedback on the gallery frames and section separation. Google Docs Brodey started the team doc. We used it to record what each discipline contributed and what changed. GitHub The repo kept the basic site, Brodey’s animated redesign and the later content changes in one history. Google Slides Each person could edit their assigned slides in one shared deck without merging separate copies. 12 / 16 Kobie",
+      "links": []
+    },
+    {
+      "title": "Ethics & responsible practice",
+      "src": "./slides/group-13.jpg",
+      "alt": "WEEK 10 Ethics & responsible practice Disclose AI use Runway generated selected shots, ChatGPT helped create the reveal images, and ElevenLabs generated the narration. We labelled the film a prototype. Credit isn’t permission Credit the CC BY 4.0 cave model, gallery art and stock footage. Check the actual licence for classroom use and online sharing separately. Offer accessible options Offer a clearer view and a lower-motion route, so people can still access the film and gallery without the 3D effects. Week 10: The Ethics of AI Art Week 10: UNESCO Recommendation on AI Ethics 13 / 16 Kobie",
+      "links": [
+        {
+          "url": "https://www.google.com/url?q=https://mediaengagement.org/research/the-ethics-of-ai-art/&sa=D&source=editors&ust=1796559059009084&usg=AOvVaw1FTX9TjP4fNZ2TCBrW0EQO",
+          "label": "Week 10: The Ethics of AI Art"
+        },
+        {
+          "url": "https://www.google.com/url?q=https://mediaengagement.org/research/the-ethics-of-ai-art/&sa=D&source=editors&ust=1796559059009192&usg=AOvVaw25oxYTgzdWZHDzDAMv9PU2",
+          "label": "Week 10: The Ethics of AI Art"
+        },
+        {
+          "url": "https://www.google.com/url?q=https://www.unesco.org/en/artificial-intelligence/recommendation-ethics&sa=D&source=editors&ust=1796559059009896&usg=AOvVaw2qtN114pyw57t-Y20Cq2w2",
+          "label": "Week 10: UNESCO Recommendation on AI Ethics"
+        },
+        {
+          "url": "https://www.google.com/url?q=https://www.unesco.org/en/artificial-intelligence/recommendation-ethics&sa=D&source=editors&ust=1796559059009994&usg=AOvVaw25e2ac-GGKrrQUe3KdFAS_",
+          "label": "Week 10: UNESCO Recommendation on AI Ethics"
+        }
+      ]
+    },
+    {
+      "title": "Retrospective & team reflections",
+      "src": "./slides/group-14.jpg",
+      "alt": "START / STOP / CONTINUE Retrospective & team reflections Start Agree on a minimum demo. Give each handoff an owner, a date and a clear definition of ready. Stop Waiting for the whole plan before editing, or asking one render to do several tightly timed effects. Continue Share rough work early. Test whether someone understands the film and can use the lantern on mobile without instructions. A shared deadline wasn’t enough. We needed usable handoffs along the way. 14 / 16",
+      "links": []
+    },
+    {
+      "title": "Credits",
+      "src": "./slides/group-15.jpg",
+      "alt": "TOOLS, ART & FOOTAGE Credits Production Runway (selected shots) · ElevenLabs v4, Cornelius (voice) · CapCut (edit) · ChatGPT (concept/reveal images). Website Sea Cave 3 by b_nealie (CC BY 4.0). Gallery artists and sources credited on the live site. Stock footage Pexels: Neil Hedley, Marcus Valle, Ketut Subiyanto, Erik Mclean and ArtHouse Studio. Mixkit: brushing teeth and eating fettuccine. Linked sources: seven stock clips, artwork, model and licence terms. Sea Cave 3 · b_nealie Gallery artwork credits Fireplace embers Driving 6:30 alarm Typing at work Brushing teeth Eating fettuccine Pouring cereal Mixkit restricted licence terms 15 / 16",
+      "links": [
+        {
+          "url": "https://www.google.com/url?q=https://sketchfab.com/3d-models/sea-cave-3-ce71dc2848984acfb11d8002a48a6043&sa=D&source=editors&ust=1796559059021819&usg=AOvVaw2fToGCkykJbP2-_T_Ku8B0",
+          "label": "Sea Cave 3 · b_nealie"
+        },
+        {
+          "url": "https://www.google.com/url?q=https://sketchfab.com/3d-models/sea-cave-3-ce71dc2848984acfb11d8002a48a6043&sa=D&source=editors&ust=1796559059021937&usg=AOvVaw2jIirjtPfxVufqIMWQF23b",
+          "label": "Sea Cave 3 · b_nealie"
+        },
+        {
+          "url": "https://www.google.com/url?q=https://kobiew06.github.io/cim220-project-2/%23artwork&sa=D&source=editors&ust=1796559059022506&usg=AOvVaw0gfo1X8nR7J8yJNq8j_nqA",
+          "label": "Gallery artwork credits"
+        },
+        {
+          "url": "https://www.google.com/url?q=https://kobiew06.github.io/cim220-project-2/%23artwork&sa=D&source=editors&ust=1796559059022600&usg=AOvVaw07_X9YEvfMIR4M6eL1n7uA",
+          "label": "Gallery artwork credits"
+        },
+        {
+          "url": "https://www.google.com/url?q=https://www.pexels.com/video/burning-woods-on-a-fireplace-for-heat-and-light-3558454/&sa=D&source=editors&ust=1796559059023184&usg=AOvVaw36GNHk0OQNELeh5BCFFvlh",
+          "label": "Fireplace embers"
+        },
+        {
+          "url": "https://www.google.com/url?q=https://www.pexels.com/video/burning-woods-on-a-fireplace-for-heat-and-light-3558454/&sa=D&source=editors&ust=1796559059023292&usg=AOvVaw3g6s6erx5XhoArcUCc5Uf-",
+          "label": "Fireplace embers"
+        },
+        {
+          "url": "https://www.google.com/url?q=https://www.pexels.com/video/a-man-is-driving-a-car-in-the-city-16653342/&sa=D&source=editors&ust=1796559059023966&usg=AOvVaw1HBY1Zb1Dj0YVGboHtqUTa",
+          "label": "Driving"
+        },
+        {
+          "url": "https://www.google.com/url?q=https://www.pexels.com/video/a-man-is-driving-a-car-in-the-city-16653342/&sa=D&source=editors&ust=1796559059024062&usg=AOvVaw0c2-cTtMBXDgR4qFXUaip2",
+          "label": "Driving"
+        },
+        {
+          "url": "https://www.google.com/url?q=https://www.pexels.com/video/the-sound-of-an-alarm-going-off-1551489/&sa=D&source=editors&ust=1796559059024713&usg=AOvVaw0FFPlJs0l1iLvl8T28I-BS",
+          "label": "6:30 alarm"
+        },
+        {
+          "url": "https://www.google.com/url?q=https://www.pexels.com/video/the-sound-of-an-alarm-going-off-1551489/&sa=D&source=editors&ust=1796559059024814&usg=AOvVaw3VnpTj68l8fwjrf6LwwoA_",
+          "label": "6:30 alarm"
+        },
+        {
+          "url": "https://www.google.com/url?q=https://www.pexels.com/video/person-typing-on-a-keyboard-8212370/&sa=D&source=editors&ust=1796559059025396&usg=AOvVaw27HiLepATDPHzHImh9y8g7",
+          "label": "Typing at work"
+        },
+        {
+          "url": "https://www.google.com/url?q=https://www.pexels.com/video/person-typing-on-a-keyboard-8212370/&sa=D&source=editors&ust=1796559059025482&usg=AOvVaw3D3J4FuQrUSDjoQ392nVii",
+          "label": "Typing at work"
+        },
+        {
+          "url": "https://www.google.com/url?q=https://mixkit.co/free-stock-video/man-brushing-his-teeth-in-a-very-close-shot-36105/&sa=D&source=editors&ust=1796559059026020&usg=AOvVaw2wYvODOk6H-aOA7sxgKA87",
+          "label": "Brushing teeth"
+        },
+        {
+          "url": "https://www.google.com/url?q=https://mixkit.co/free-stock-video/man-brushing-his-teeth-in-a-very-close-shot-36105/&sa=D&source=editors&ust=1796559059026120&usg=AOvVaw0DIJsbpP2Z0VAA5J4mA0rb",
+          "label": "Brushing teeth"
+        },
+        {
+          "url": "https://www.google.com/url?q=https://mixkit.co/free-stock-video/eating-fettuccine-2434/&sa=D&source=editors&ust=1796559059026650&usg=AOvVaw15d0257XOg6Y68275glp9M",
+          "label": "Eating fettuccine"
+        },
+        {
+          "url": "https://www.google.com/url?q=https://mixkit.co/free-stock-video/eating-fettuccine-2434/&sa=D&source=editors&ust=1796559059026730&usg=AOvVaw02jEYqboou88KzT7jeq7dq",
+          "label": "Eating fettuccine"
+        },
+        {
+          "url": "https://www.google.com/url?q=https://www.pexels.com/video/pouring-cereals-in-a-bowl-4820889/&sa=D&source=editors&ust=1796559059027254&usg=AOvVaw1zqWRLAZue8plLSDHkgjKs",
+          "label": "Pouring cereal"
+        },
+        {
+          "url": "https://www.google.com/url?q=https://www.pexels.com/video/pouring-cereals-in-a-bowl-4820889/&sa=D&source=editors&ust=1796559059027339&usg=AOvVaw3raDD_0LH8G7ZxrC_5MTkR",
+          "label": "Pouring cereal"
+        },
+        {
+          "url": "https://www.google.com/url?q=https://mixkit.co/license/modal/videoRestricted/&sa=D&source=editors&ust=1796559059027904&usg=AOvVaw2acDqLFoGdRQr7O2smLGKK",
+          "label": "Mixkit restricted licence terms"
+        },
+        {
+          "url": "https://www.google.com/url?q=https://mixkit.co/license/modal/videoRestricted/&sa=D&source=editors&ust=1796559059027976&usg=AOvVaw2vJbojq4AikIVwD6vK3Yzv",
+          "label": "Mixkit restricted licence terms"
+        }
+      ]
+    },
+    {
+      "title": "References",
+      "src": "./slides/group-16.jpg",
+      "alt": "APPENDIX References Allegory & visual reference Plato, Republic, Book VII (514a–521b). René Magritte, The Human Condition (1933). Habit research Neal, Wood, Wu & Kurlander (2011); Wood, Tam & Guerrero Witt (2005). Week 10 ethics The Ethics of AI Art (Center for Media Engagement); UNESCO Recommendation on the Ethics of Artificial Intelligence (2021). Plato · Republic VII René Magritte (1933) Neal, Wood, Wu & Kurlander (2011) The Ethics of AI Art Wood, Tam & Guerrero Witt (2005) UNESCO (2021) · AI ethics recommendation 16 / 16",
+      "links": [
+        {
+          "url": "https://www.google.com/url?q=https://classics.mit.edu/Plato/republic.8.vii.html&sa=D&source=editors&ust=1796559059034132&usg=AOvVaw3xknvslZl9zvPOmOwKDYP2",
+          "label": "Plato · Republic VII"
+        },
+        {
+          "url": "https://www.google.com/url?q=https://classics.mit.edu/Plato/republic.8.vii.html&sa=D&source=editors&ust=1796559059034237&usg=AOvVaw1yenQODy45ehqrRclyy2u9",
+          "label": "Plato · Republic VII"
+        },
+        {
+          "url": "https://www.google.com/url?q=https://www.nga.gov/artworks/70170-la-condition-humaine&sa=D&source=editors&ust=1796559059034879&usg=AOvVaw06g1_HRBue_MJZbxVo-mah",
+          "label": "René Magritte (1933)"
+        },
+        {
+          "url": "https://www.google.com/url?q=https://www.nga.gov/artworks/70170-la-condition-humaine&sa=D&source=editors&ust=1796559059034974&usg=AOvVaw2cB5d9k532qGzsdGmh2bF-",
+          "label": "René Magritte (1933)"
+        },
+        {
+          "url": "https://www.google.com/url?q=https://pubmed.ncbi.nlm.nih.gov/21859902/&sa=D&source=editors&ust=1796559059035560&usg=AOvVaw1jWQydhS3PnTPeLpKlBoHj",
+          "label": "Neal, Wood, Wu & Kurlander (2011)"
+        },
+        {
+          "url": "https://www.google.com/url?q=https://pubmed.ncbi.nlm.nih.gov/21859902/&sa=D&source=editors&ust=1796559059035640&usg=AOvVaw3Q8dMQSOqYZ5eY3WKppPjL",
+          "label": "Neal, Wood, Wu & Kurlander (2011)"
+        },
+        {
+          "url": "https://www.google.com/url?q=https://mediaengagement.org/research/the-ethics-of-ai-art/&sa=D&source=editors&ust=1796559059036259&usg=AOvVaw0sSgdl2ARzHhKmdBirCEcc",
+          "label": "The Ethics of AI Art"
+        },
+        {
+          "url": "https://www.google.com/url?q=https://mediaengagement.org/research/the-ethics-of-ai-art/&sa=D&source=editors&ust=1796559059036348&usg=AOvVaw3_sI0HKUCLn4qa65X3-35V",
+          "label": "The Ethics of AI Art"
+        },
+        {
+          "url": "https://www.google.com/url?q=https://doi.org/10.1037/0022-3514.88.6.918&sa=D&source=editors&ust=1796559059037085&usg=AOvVaw1ZbS9AQ8geD4YURro6FrFI",
+          "label": "Wood, Tam & Guerrero Witt (2005)"
+        },
+        {
+          "url": "https://www.google.com/url?q=https://doi.org/10.1037/0022-3514.88.6.918&sa=D&source=editors&ust=1796559059037160&usg=AOvVaw0giEbDBU4lj6D24laX7Wel",
+          "label": "Wood, Tam & Guerrero Witt (2005)"
+        },
+        {
+          "url": "https://www.google.com/url?q=https://www.unesco.org/en/artificial-intelligence/recommendation-ethics&sa=D&source=editors&ust=1796559059037773&usg=AOvVaw3nZDrreGb1jWyjRmNm5FYc",
+          "label": "UNESCO (2021) · AI ethics recommendation"
+        },
+        {
+          "url": "https://www.google.com/url?q=https://www.unesco.org/en/artificial-intelligence/recommendation-ethics&sa=D&source=editors&ust=1796559059037874&usg=AOvVaw0b4e66EpT251tf4QetaD3T",
+          "label": "UNESCO (2021) · AI ethics recommendation"
+        }
+      ]
+    }
+  ]
+}

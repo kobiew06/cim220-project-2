@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#161411">
+  <title>The Allegory of the Cave | Presentation</title>
+  <link rel="stylesheet" href="./viewer.css">
+  <script type="module" src="./viewer.js?edition=24e"></script>
+</head>
+<body>
+  <header class="top">
+    <div class="top__identity">
+      <a href="../#project" class="back" aria-label="Back to The Allegory of the Cave project site"><span aria-hidden="true">←</span> Back to site</a>
+      <h1>The Allegory of the Cave</h1>
+    </div>
+    <div class="top__tools">
+      <button id="fullscreen" type="button" hidden>Fullscreen</button>
+      <a class="download" href="./cim220-the-cave-presentation.pdf?edition=24e" download="cim220-the-cave-presentation.pdf"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m-4-4 4 4 4-4M4 17v3h16v-3"/></svg>Download PDF</a>
+    </div>
+  </header>
+  <main class="viewer" aria-label="Slideshow">
+    <figure class="stage" id="stage">
+      <img id="slide" alt="" hidden>
+      <p id="message" class="message" role="status">Loading the slides…</p>
+      <figcaption id="accessible-slide" class="sr-only"></figcaption>
+    </figure>
+    <div class="controls" id="controls" hidden>
+      <button id="prev" type="button" aria-label="Previous slide" aria-keyshortcuts="ArrowLeft PageUp"><span aria-hidden="true">←</span> <span>Previous</span></button>
+      <div class="readout">
+        <p id="slide-status" role="status" aria-live="polite" aria-atomic="true"><span id="count"></span><span id="slide-title"></span></p>
+        <ul id="slide-links" aria-label="Links on this slide" hidden></ul>
+      </div>
+      <button id="next" type="button" aria-label="Next slide" aria-keyshortcuts="ArrowRight PageDown"><span>Next</span> <span aria-hidden="true">→</span></button>
+    </div>
+    <noscript><p class="no-script">Enable JavaScript to move through the slides, or <a href="./cim220-the-cave-presentation.pdf?edition=24e">open the PDF</a>.</p></noscript>
+  </main>
+</body>
+</html>
