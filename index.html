@@ -140,36 +140,35 @@
 
 
     <section class="content-section dark-section shadow-wall comics-section" id="comics" aria-labelledby="comics-heading">
-      <div class="section-heading">
-        <div><p class="eyebrow">Story variations</p><h2 id="comics-heading">Comics</h2></div>
-        <p>Three versions of the cave story by Emily Ryan. Choose a version to read its pages in order.</p>
-      </div>
+      <header class="comics-intro">
+        <p class="eyebrow">The story on paper</p>
+        <h2 id="comics-heading">Comics</h2>
+        <p>Illustrated by Emily Ryan.</p>
+      </header>
       <div class="comic-edition-grid">
-          <article>
+          <article class="comic-featured">
             <a href="%BASE_URL%comics/final/" aria-label="Read Final Comic, 5 pages">
               <img src="%BASE_URL%comics/final/cover.jpg" alt="" loading="lazy" decoding="async">
-              <h3>Final Comic</h3>
-              <span>5 pages · Read comic <span aria-hidden="true">→</span></span>
+              <div class="comic-edition-meta"><div><h3>Final Comic</h3><p>5 pages</p></div><span class="comic-open" aria-hidden="true">→</span></div>
             </a>
           </article>
           <article>
             <a href="%BASE_URL%comics/educational/" aria-label="Read Educational Comic, 2 pages">
               <img src="%BASE_URL%comics/educational/cover.jpg" alt="" loading="lazy" decoding="async">
-              <h3>Educational Comic</h3>
-              <span>2 pages · Read comic <span aria-hidden="true">→</span></span>
+              <div class="comic-edition-meta"><div><h3>Educational Comic</h3><p>2 pages</p></div><span class="comic-open" aria-hidden="true">→</span></div>
             </a>
           </article>
           <article>
             <a href="%BASE_URL%comics/abstract/" aria-label="Read Abstract Comic, 3 pages">
               <img src="%BASE_URL%comics/abstract/cover.jpg" alt="" loading="lazy" decoding="async">
-              <h3>Abstract Comic</h3>
-              <span>3 pages · Read comic <span aria-hidden="true">→</span></span>
+              <div class="comic-edition-meta"><div><h3>Abstract Comic</h3><p>3 pages</p></div><span class="comic-open" aria-hidden="true">→</span></div>
             </a>
           </article>
       </div>
-      <section class="comic-support" aria-labelledby="comic-manuscripts-heading">
-        <h3 id="comic-manuscripts-heading">Comic manuscripts</h3>
-        <p>The Final Comic combines the Abstract story (pages 1–3) and Educational story (pages 4–5). Read each script below. Able is a separate development draft.</p>
+      <div class="comic-extras">
+      <details class="comic-support" id="comic-manuscripts-heading">
+        <summary>Manuscripts <span>3 drafts</span></summary>
+        <div class="comic-support-body">
         <details class="film-credits film-manuscript" id="manuscript-abstract">
           <summary>Abstract manuscript</summary>
           <p class="manuscript-credit">Emily Ryan · 18-panel script. <a href="%BASE_URL%comics/abstract/">Read the illustrated comic</a>.</p>
@@ -230,7 +229,7 @@
           <details class="film-credits film-manuscript" id="working-manuscript">
             <summary>Able manuscript (separate draft)</summary>
             <p>This comic-style draft follows Able out of Plato’s cave and into a city where work, screens and the pursuit of success cast shadows of their own.</p>
-            <p>This character-led version was not used in the film proof of concept or the five-page Final Comic.</p>
+            <p>This character-led draft was not used in the film proof of concept.</p>
             <p class="manuscript-credit">Comic draft shared by Emily Ryan. <a href="#storyboards">See the storyboard notes in Process</a>.</p>
             <h3>The cave</h3>
             <ol start="1">
@@ -263,9 +262,11 @@
               <li>Black panel with white text.<span class="manuscript-line"><strong>On screen:</strong> WHAT CAVE ARE YOU IN?</span></li>
             </ol>
           </details>
-      </section>
-      <section class="comic-support" aria-labelledby="comic-art-heading">
-        <h3 id="comic-art-heading">Character design and colour studies</h3>
+        </div>
+      </details>
+      <details class="comic-support" id="comic-art-heading">
+        <summary>Design studies <span>2 sketches</span></summary>
+        <div class="comic-support-body">
         <p>Emily Ryan’s pencil and colour studies for the narrator, Able and the cave.</p>
         <div class="comic-study-grid">
           <figure>
@@ -282,8 +283,9 @@
           </figure>
         </div>
         <p><a href="%BASE_URL%comics/design/character-design-and-colour.pdf" download>Download both studies (PDF)</a></p>
-      </section>
-      <p class="frame-photo-credit">Comics and story development: Emily Ryan.</p>
+        </div>
+      </details>
+      </div>
     </section>
 
     <section class="content-section psychology-section shadow-wall" id="psychology" aria-labelledby="psychology-heading">

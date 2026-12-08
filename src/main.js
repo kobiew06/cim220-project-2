@@ -4,19 +4,21 @@ import './page/accessibility.js';
 import './page/gallery.js';
 import './page/research-cards.js';
 
-function openLinkedManuscript() {
-  const manuscript = document.getElementById(location.hash.slice(1));
-  if (manuscript instanceof HTMLDetailsElement && manuscript.classList.contains('film-manuscript')) {
-    manuscript.open = true;
+function openLinkedManuscript(hash = location.hash) {
+  const target = document.getElementById(hash.slice(1));
+  if (!(target instanceof HTMLDetailsElement)) return;
+  if (target.classList.contains('film-manuscript')) {
+    const group = target.closest('.comic-support');
+    if (group) group.open = true;
+    target.open = true;
+  } else if (target.classList.contains('comic-support')) {
+    target.open = true;
   }
 }
 openLinkedManuscript();
-window.addEventListener('hashchange', openLinkedManuscript);
+window.addEventListener('hashchange', () => openLinkedManuscript());
 document.querySelectorAll('[data-open-manuscript]').forEach(link => {
-  link.addEventListener('click', () => {
-    const manuscript = document.getElementById(link.hash.slice(1));
-    if (manuscript instanceof HTMLDetailsElement) manuscript.open = true;
-  });
+  link.addEventListener('click', () => openLinkedManuscript(link.hash));
 });
 
 const page = document.documentElement;
