@@ -17,19 +17,31 @@ if (/^[a-zA-Z0-9_-]{11}$/.test(id)) {
   const player = document.querySelector('[data-film-player]');
   const link = document.querySelector('[data-film-link]');
   const note = document.querySelector('[data-film-note]');
-  if (player && link && note) {
-    player.hidden = false;
+  const disclosure = player?.closest('details');
+  if (player && link && note && disclosure) {
     link.href = `https://www.youtube.com/watch?v=${id}`;
     link.hidden = false;
     note.hidden = true;
-    const frame = document.createElement('iframe');
-    frame.src = 'https://www.youtube-nocookie.com/embed/' + id + '?playsinline=1&rel=0';
-    frame.title = 'The Cave: 59-second film proof of concept';
-    frame.loading = 'lazy';
-    frame.allow = 'encrypted-media; picture-in-picture; fullscreen';
-    frame.allowFullscreen = true;
-    frame.referrerPolicy = 'strict-origin-when-cross-origin';
-    player.append(frame);
+    const syncPlayer = () => {
+      if (!disclosure.open) {
+        // A hidden iframe can keep playing. Removing it also ends playback.
+        player.replaceChildren();
+        player.hidden = true;
+        return;
+      }
+      if (player.firstElementChild) return;
+      const frame = document.createElement('iframe');
+      frame.src = 'https://www.youtube-nocookie.com/embed/' + id + '?playsinline=1&rel=0';
+      frame.title = 'The Cave: 59-second film proof of concept';
+      frame.loading = 'lazy';
+      frame.allow = 'encrypted-media; picture-in-picture; fullscreen';
+      frame.allowFullscreen = true;
+      frame.referrerPolicy = 'strict-origin-when-cross-origin';
+      player.append(frame);
+      player.hidden = false;
+    };
+    disclosure.addEventListener('toggle', syncPlayer);
+    syncPlayer();
   }
 }
 

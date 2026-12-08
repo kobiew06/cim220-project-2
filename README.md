@@ -10,7 +10,7 @@
   </p>
 </div>
 
-![Title screen for The Allegory of the Cave](screenshots/Title.png)
+![Title screen for The Allegory of the Cave](public/media/process/early-cave-title.png)
 
 ## Contents
 
