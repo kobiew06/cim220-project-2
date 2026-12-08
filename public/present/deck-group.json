@@ -85,41 +85,26 @@
       "links": []
     },
     {
-      "title": "Demo",
-      "src": "./slides/group-14.jpg",
-      "alt": "FILM + WEBSITE Demo 1. Watch the film Look for the shift from cave shadows to the alarm and everyday routines. 2. Move the lantern Reveal the living room behind the cave wall. The seated figure stays in place. Cave wall Modern living room 01 Play the 59-second film 02 Open the interactive cave 10 / 16",
-      "links": [
-        {
-          "url": "https://youtu.be/qPTFpc_wwLA",
-          "label": "01 Play the 59-second film"
-        },
-        {
-          "url": "https://kobiew06.github.io/cim220-project-2/",
-          "label": "02 Open the interactive cave"
-        }
-      ]
-    },
-    {
       "title": "Challenges & solutions",
-      "src": "./slides/group-15.jpg",
+      "src": "./slides/group-14.jpg",
       "alt": "CHALLENGES & RESPONSE Challenges & solutions What we needed A settled script, a shot list and supporting material before starting the full film. What happened Those handoffs didn’t land in time. The site could progress; the film had less editing time and the workload became uneven. What we did Made a 59-second proof of concept with what we had. Next time: name an owner, deadline and deliverable for each handoff. 11 / 16 Presenter: Emily.",
       "links": []
     },
     {
       "title": "Risk and collaboration planning",
-      "src": "./slides/group-16.jpg",
+      "src": "./slides/group-15.jpg",
       "alt": "Stage | Focus | Place Responses to the Guiding Questions here: Risk Discovery | Spotting possible risks early | lack of communication, group work agreement not signed by all team member, lack of group cohesion, issue with division of tasks, Risk Characterisation | Understanding type and impact | Lack of communication: Team members may miss important information, misunderstand expectations, or overlook deadlines. Group-work agreement not signed by all team members: Not submitting deliverable that effects grading. Lack of group cohesion: Low trust or connection may reduce participation, cooperation, and motivation, making it harder to complete the project effectively. Issues with division of tasks: Work may be distributed unfairly or left incomplete, causing delays, frustration, and unequal contributions. Perspectives | Building shared understanding | Lack of communication: Agree on how and where the team will communicate, how quickly members should respond, and when updates are needed. Group-work agreement: Review the agreement & make sure all members sign it. Lack of group cohesion: Invite everyone to share their goals, strengths, concerns, and preferred ways of working. Agree on respectful ways to collaborate. Issues with division of tasks: List the tasks, discuss each member’s availability and strengths, and agree on fair responsibilities, deadlines, and how progress will be tracked. Design | Planning how to respond | Lack of communication: Choose a main communication channel, set regular check-ins, and agree that members will share updates and raise problems promptly. Group-work agreement: Review the agreement as a group, clarify any concerns, and set a deadline for every member to sign it. Lack of group cohesion: Hold a team discussion to build trust, agree on respectful working practices, and address disagreements early. Issues with division of tasks: Break the project into clear tasks, distribute them fairly according to availability and strengths, review the workload regularly. Implementation/ Feedback | Putting plans into action + checking in | Lack of communication: Use the agreed communication channel and attend regular check-ins. Confirm key decisions in writing and raise communication problems early. Group-work agreement: Ask each member to read and sign the agreement by the agreed deadline. Lack of group cohesion: Take part in team activities and follow the agreed ways of working. Issues with division of tasks: Complete assigned tasks by their deadlines and update the group on progress. Review the workload at check-ins. Reflection | Reflecting on process + future lessons | Be vigilant for problems at the start of working together and discuss and fix immediately before continuing. Presenter: Nikos.",
       "links": []
     },
     {
       "title": "Digital tools & collaboration",
-      "src": "./slides/group-17.jpg",
+      "src": "./slides/group-16.jpg",
       "alt": "DIGITAL TOOLS Digital tools & collaboration Slack Emily shared visual references and feedback on the gallery frames and section separation. Google Docs Brodey started the team doc. We used it to record what each discipline contributed and what changed. GitHub The repo kept the basic site, Brodey’s animated redesign and the later content changes in one history. Google Slides Each person could edit their assigned slides in one shared deck without merging separate copies. 12 / 16 Kobie Presenter: Emily.",
       "links": []
     },
     {
       "title": "Ethics & responsible practice",
-      "src": "./slides/group-18.jpg",
+      "src": "./slides/group-17.jpg",
       "alt": "WEEK 10 Ethics & responsible practice Disclose AI use Runway generated selected shots, ChatGPT helped create the reveal images, and ElevenLabs generated the narration. We labelled the film a prototype. Credit isn’t permission Credit the CC BY 4.0 cave model, gallery art and stock footage. Check the actual licence for classroom use and online sharing separately. Offer accessible options Offer a clearer view and a lower-motion route, so people can still access the film and gallery without the 3D effects. Week 10: The Ethics of AI Art Week 10: UNESCO Recommendation on AI Ethics 13 / 16 Kobie Presenter: Nikos.",
       "links": [
         {
@@ -134,13 +119,13 @@
     },
     {
       "title": "Retrospective & team reflections",
-      "src": "./slides/group-19.jpg",
+      "src": "./slides/group-18.jpg",
       "alt": "START / STOP / CONTINUE Retrospective & team reflections Start Agree on a minimum demo. Give each handoff an owner, a date and a clear definition of ready. Stop Waiting for the whole plan before editing, or asking one render to do several tightly timed effects. Continue Share rough work early. Test whether someone understands the film and can use the lantern on mobile without instructions. A shared deadline wasn’t enough. We needed usable handoffs along the way. 14 / 16 Presenter: Nikos.",
       "links": []
     },
     {
       "title": "Credits",
-      "src": "./slides/group-20.jpg",
+      "src": "./slides/group-19.jpg",
       "alt": "TOOLS, ART & FOOTAGE Credits Production Runway (selected shots) · ElevenLabs v4, Cornelius (voice) · CapCut (edit) · ChatGPT (concept/reveal images). Website Sea Cave 3 by b_nealie (CC BY 4.0). Gallery artists and sources credited on the live site. Stock footage Pexels: Neil Hedley, Marcus Valle, Ketut Subiyanto, Erik Mclean and ArtHouse Studio. Mixkit: brushing teeth and eating fettuccine. Linked sources: seven stock clips, artwork, model and licence terms. Sea Cave 3 · b_nealie Gallery artwork credits Fireplace embers Driving 6:30 alarm Typing at work Brushing teeth Eating fettuccine Pouring cereal Mixkit restricted licence terms 15 / 16 Presenter: Nikos.",
       "links": [
         {
@@ -187,7 +172,7 @@
     },
     {
       "title": "References",
-      "src": "./slides/group-21.jpg",
+      "src": "./slides/group-20.jpg",
       "alt": "APPENDIX References Allegory & visual reference Plato, Republic, Book VII (514a–521b). René Magritte, The Human Condition (1933). Habit research Neal, Wood, Wu & Kurlander (2011); Wood, Tam & Guerrero Witt (2005). Week 10 ethics The Ethics of AI Art (Center for Media Engagement); UNESCO Recommendation on the Ethics of Artificial Intelligence (2021). Plato · Republic VII René Magritte (1933) Neal, Wood, Wu & Kurlander (2011) The Ethics of AI Art Wood, Tam & Guerrero Witt (2005) UNESCO (2021) · AI ethics recommendation 16 / 16",
       "links": [
         {
