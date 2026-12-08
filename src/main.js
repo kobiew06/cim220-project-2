@@ -4,9 +4,19 @@ import './page/accessibility.js';
 import './page/gallery.js';
 import './page/research-cards.js';
 
-document.querySelector('[data-open-manuscript]')?.addEventListener('click', () => {
-  const manuscript = document.querySelector('#working-manuscript');
-  if (manuscript) manuscript.open = true;
+function openLinkedManuscript() {
+  const manuscript = document.getElementById(location.hash.slice(1));
+  if (manuscript instanceof HTMLDetailsElement && manuscript.classList.contains('film-manuscript')) {
+    manuscript.open = true;
+  }
+}
+openLinkedManuscript();
+window.addEventListener('hashchange', openLinkedManuscript);
+document.querySelectorAll('[data-open-manuscript]').forEach(link => {
+  link.addEventListener('click', () => {
+    const manuscript = document.getElementById(link.hash.slice(1));
+    if (manuscript instanceof HTMLDetailsElement) manuscript.open = true;
+  });
 });
 
 const page = document.documentElement;

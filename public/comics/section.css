@@ -7,3 +7,14 @@
 .comic-edition-grid h3{margin:.2rem 0 0}
 .comic-edition-grid a>span{color:#e5c38f}
 @media(max-width:650px){.comics-section .comic-edition-grid{grid-template-columns:1fr}.comic-edition-grid img{height:12rem}}
+.comics-section .comic-support{margin-top:clamp(1.6rem,4vw,3rem);padding-block-start:1.2rem;border-top:1px solid #a07e48}
+.comic-support h3{margin:0 0 .45rem}
+.comic-support>p{max-width:70ch}
+.comic-support .film-manuscript h3{margin-top:1.2em}
+.comic-support .film-manuscript ol{margin-block-end:.6rem}
+.comic-study-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(.65rem,2vw,1.4rem);max-width:42rem}
+.comic-study-grid figure{margin:0}
+.comic-study-grid figure a{display:block;padding:.4rem;border:1px solid #a07e48;border-radius:.55rem;background:#211911}
+.comic-study-grid img{display:block;width:100%;height:auto;border-radius:.25rem}
+.comic-study-grid figcaption{padding:.4rem 0}
+@media(max-width:480px){.comic-study-grid{grid-template-columns:minmax(0,1fr);max-width:25rem}}
