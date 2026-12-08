@@ -12,7 +12,7 @@ const links = find('slide-links');
 let deck = [];
 let current = 0;
 let turn = 0;
-const manifestURL = new URL('./deck-group.json?edition=group-20-20261208', import.meta.url);
+const manifestURL = new URL('./deck-group.json?edition=group-clean-20261208', import.meta.url);
 const siteDir = new URL('../', manifestURL);
 const imageCache = new Map();
 
